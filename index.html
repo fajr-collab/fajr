@@ -1,0 +1,685 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>تحدي صلاة الفجر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Cairo','Tahoma','sans-serif'],display:['Amiri','serif'],quran:['"Amiri Quran"','Amiri','serif']},colors:{dawn:{indigo:'#1E2952',deep:'#121936',twilight:'#36417A',cream:'#FDFBF7',sand:'#F5EFE4'}}}}};
+</script>
+<style>
+:root{color-scheme:light;box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:#FDFBF7;color:#1E2952;font-family:'Cairo',Tahoma,sans-serif;overflow-x:hidden;min-height:100vh;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(135deg,#121936 0%,#243163 52%,#7C5843 100%);position:relative;overflow:hidden}
+.orb{background:radial-gradient(circle,rgba(251,191,36,.35) 0%,rgba(251,191,36,.08) 45%,transparent 72%);pointer-events:none}
+.star-dot{position:absolute;border-radius:9999px;background:rgba(254,243,199,.75);animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:.95;transform:scale(1.2)}}
+@keyframes pop{0%{transform:scale(.75) rotate(-12deg)}55%{transform:scale(1.16) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(234,179,8,.35)}50%{box-shadow:0 0 16px 3px rgba(251,191,36,.45)}}
+.done{animation:pop .42s cubic-bezier(.22,1,.36,1),glow 3s ease-in-out infinite}
+.tnum{font-variant-numeric:tabular-nums}
+.verse-card{background:linear-gradient(160deg,#121936 0%,#243163 60%,#3a3560 100%);position:relative}
+.verse-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(251,191,36,.45);border-radius:18px;pointer-events:none}
+.quran{font-family:'Amiri Quran','Amiri',serif}
+.quran-body{text-align:justify;line-height:2.7;font-size:1.65rem}
+.ayah-no{display:inline-block;color:#b8860b;font-size:1.05rem;margin:0 .25rem;font-family:'Amiri',serif}
+@media (min-width:640px){.quran-body{font-size:1.9rem}}
+@media (prefers-reduced-motion:reduce){.star-dot,.done{animation:none}}
+</style>
+
+<div dir="rtl" lang="ar">
+<main class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+<section class="rounded-3xl bg-white border border-amber-200/80 shadow-[0_20px_50px_-15px_rgba(30,41,82,0.14)] overflow-hidden">
+
+<header class="hero text-white px-5 sm:px-8 pt-7 pb-8">
+  <div class="orb w-72 h-72 rounded-full absolute -bottom-24 left-1/2 -translate-x-1/2"></div>
+  <span class="star-dot w-1.5 h-1.5 top-6 right-12" style="animation-delay:.2s"></span>
+  <span class="star-dot w-1 h-1 top-14 right-32" style="animation-delay:1.1s"></span>
+  <span class="star-dot w-2 h-2 top-8 left-20" style="animation-delay:.7s"></span>
+  <span class="star-dot w-1.5 h-1.5 top-20 left-40" style="animation-delay:1.9s"></span>
+
+  <div id="greetRow" class="relative z-10 hidden flex-wrap items-center gap-x-3 gap-y-1.5 mb-5 text-sm">
+    <span id="greetTxt" class="font-extrabold text-amber-100"></span>
+    <span id="greetSub" class="text-xs text-indigo-200/80"></span>
+    <button id="editProfile" type="button" class="text-xs font-bold text-amber-300 underline underline-offset-4">تعديل بياناتي</button>
+  </div>
+
+  <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+    <div class="space-y-2.5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-semibold"><span>✦</span><span>نور البداية وبركة اليوم</span></div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-wide text-amber-50">تحدي صلاة الفجر</h1>
+      <p class="text-sm sm:text-base text-indigo-100/90 max-w-2xl leading-relaxed">ثلاثون يومًا من الاستيقاظ على نسائم الفجر، نشجّع بعضنا في المجموعة لنصنع عادة تضيء يومنا.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+      <button id="copyBtn" type="button" class="px-4 py-3 rounded-2xl bg-gradient-to-l from-amber-400 to-yellow-500 text-dawn-deep font-bold text-sm shadow-lg shadow-amber-500/25 active:scale-[.98]">📋 نسخ ملخص المجموعة</button>
+      <button id="resetBtn" type="button" class="px-3.5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-amber-100 border border-white/15 font-semibold text-sm">↻ تحدٍّ جديد</button>
+    </div>
+  </div>
+
+  <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-3.5 mt-7">
+    <div class="lg:col-span-5 rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5">
+      <p id="clockLbl" class="text-xs text-indigo-200 font-semibold">الساعة الآن</p>
+      <p id="clock" dir="ltr" class="tnum text-5xl sm:text-6xl font-extrabold text-amber-50 leading-none mt-2 text-right">--:--:--</p>
+      <p id="dateTxt" class="text-sm text-indigo-100/90 mt-3"></p>
+    </div>
+    <div class="lg:col-span-7 rounded-2xl bg-white/10 border border-white/15 p-4 sm:p-5 min-w-0">
+      <div class="grid grid-cols-3 gap-2.5">
+        <div id="chipWs" class="rounded-xl border border-white/15 bg-white/5 px-2 py-2.5 text-center">
+          <p class="text-[11px] text-indigo-200 font-semibold">بداية التسجيل</p>
+          <p id="tWs" dir="ltr" class="tnum text-lg sm:text-2xl font-extrabold text-amber-100 mt-0.5">--:--</p>
+          <p class="text-[10px] text-indigo-200/70">الربع الأخير من الليل</p>
+        </div>
+        <div id="chipFajr" class="rounded-xl border border-white/15 bg-white/5 px-2 py-2.5 text-center">
+          <p class="text-[11px] text-indigo-200 font-semibold">أذان الفجر</p>
+          <p id="tFajr" dir="ltr" class="tnum text-lg sm:text-2xl font-extrabold text-amber-100 mt-0.5">--:--</p>
+          <p id="cityLbl" class="text-[10px] text-indigo-200/70"></p>
+        </div>
+        <div id="chipSr" class="rounded-xl border border-white/15 bg-white/5 px-2 py-2.5 text-center">
+          <p class="text-[11px] text-indigo-200 font-semibold">الشروق</p>
+          <p id="tSr" dir="ltr" class="tnum text-lg sm:text-2xl font-extrabold text-amber-100 mt-0.5">--:--</p>
+          <p class="text-[10px] text-indigo-200/70">آخر وقت للتسجيل</p>
+        </div>
+      </div>
+      <div id="status" class="mt-3 rounded-xl border px-4 py-3">
+        <div class="flex items-center justify-between gap-3">
+          <p id="stTitle" class="font-extrabold text-sm sm:text-base"></p>
+          <p id="stCount" dir="ltr" class="tnum text-lg sm:text-xl font-extrabold shrink-0"></p>
+        </div>
+        <p id="stSub" class="text-xs mt-1 opacity-90 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-3.5">
+    <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center justify-between">
+      <div><p class="text-xs text-indigo-200 font-semibold">سلسلة المواظبة الحالية</p>
+      <p class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-0.5"><span id="streak">0</span> <span class="text-sm font-bold text-amber-100">أيام متتالية</span></p></div>
+      <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-xl">🔥</div>
+    </div>
+    <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+      <div class="flex items-center justify-between"><p class="text-xs text-indigo-200 font-semibold">نسبة إنجاز المجموعة</p><span id="pct" class="text-lg font-extrabold text-amber-300">0%</span></div>
+      <div class="mt-2.5 w-full h-2.5 rounded-full bg-dawn-deep/70 overflow-hidden border border-white/10"><div id="bar" class="h-full rounded-full bg-gradient-to-l from-amber-300 via-yellow-400 to-amber-500 transition-all duration-500" style="width:0%"></div></div>
+      <p class="text-[11px] text-indigo-200/80 mt-1.5">أيّامي المكتملة: <strong id="myDays" class="text-white">0</strong> من <strong class="text-white">30</strong></p>
+    </div>
+    <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center justify-between">
+      <div><p class="text-xs text-indigo-200 font-semibold">مصلّو الفجر اليوم</p>
+      <p class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-0.5"><span id="todayN">0</span> <span class="text-sm font-bold text-amber-100">/ <span id="totalN">0</span></span></p></div>
+      <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-xl">🌅</div>
+    </div>
+  </div>
+</header>
+
+<div id="confirmBox" class="hidden px-5 sm:px-8 pt-4">
+  <div class="rounded-2xl bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="text-sm"><p class="font-bold">هل تريد بدء تحدٍّ جديد وتصفير سجل الأيام؟</p><p class="text-xs text-slate-600 mt-0.5">تبقى أسماء الأعضاء وبياناتك وختماتك، وتُصفَّر علامات الأيام، ويُحسب اليوم الأول من جديد.</p></div>
+    <div class="flex gap-2 shrink-0">
+      <button id="yesReset" type="button" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">نعم، ابدأ من جديد</button>
+      <button id="noReset" type="button" class="px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 text-xs font-bold">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7">
+  <section class="lg:col-span-7 space-y-4 min-w-0">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/70 pb-3">
+      <div><h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">سجلّي في الثلاثين يومًا <span class="text-amber-500">✦</span></h2>
+      <p class="text-xs sm:text-sm text-slate-500 mt-0.5">يُسجَّل فجر اليوم فقط، من الربع الأخير من الليل إلى الشروق، مرة واحدة في اليوم.</p></div>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-300/80 text-amber-800">★ مكتمل</span>
+        <span class="px-2.5 py-1 rounded-full bg-white border border-amber-400 text-dawn-indigo">اليوم</span>
+        <span class="px-2.5 py-1 rounded-full bg-stone-100 border border-stone-200 text-stone-500">✕ فائت</span>
+        <span class="px-2.5 py-1 rounded-full bg-dawn-sand border border-stone-200 text-slate-600">قادم</span>
+      </div>
+    </div>
+    <div id="grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2.5 sm:gap-3 p-1"></div>
+
+    <div id="msgCard" class="verse-card rounded-3xl text-amber-50 px-6 py-7 sm:px-9 sm:py-8"></div>
+
+    <div id="rewardCard" class="rounded-3xl border border-amber-200/80 bg-dawn-sand/70 p-5 sm:p-6"></div>
+
+    <div class="rounded-2xl bg-dawn-sand/85 border border-amber-200/70 p-4 flex items-start gap-3"><span class="text-xl">🌙</span><p id="quote" class="text-xs sm:text-sm font-semibold leading-relaxed"></p></div>
+  </section>
+
+  <section class="lg:col-span-5 space-y-4 bg-dawn-sand/55 border border-amber-200/70 rounded-3xl p-4 sm:p-5 min-w-0 self-start">
+    <div class="flex items-center justify-between border-b border-amber-200/80 pb-3">
+      <div><h2 class="text-lg sm:text-xl font-extrabold">لوحة أعضاء المجموعة</h2><p class="text-xs text-slate-500 mt-0.5">سجّل فجر اليوم لكل فرد داخل وقت التسجيل.</p></div>
+      <span class="px-2.5 py-1 rounded-xl bg-white border border-amber-200 text-xs font-bold">فجر اليوم</span>
+    </div>
+    <form id="addForm" class="flex items-center gap-2">
+      <input id="newName" type="text" maxlength="30" placeholder="اكتب اسم عضو..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-white border border-amber-200/90 focus:border-amber-500 outline-none text-sm">
+      <button type="submit" class="px-4 py-2.5 rounded-2xl bg-dawn-indigo text-amber-100 font-bold text-sm shrink-0">+ إضافة</button>
+    </form>
+    <ul id="members" class="space-y-2.5 max-h-[410px] overflow-y-auto"></ul>
+    <div class="pt-3 border-t border-amber-200/80 space-y-2">
+      <div class="flex items-center justify-between"><span class="text-xs font-bold">رسالة المشاركة الجاهزة:</span><button id="miniCopy" type="button" class="text-xs font-bold text-amber-700 underline underline-offset-4">نسخ النص</button></div>
+      <pre id="summary" class="w-full rounded-2xl bg-white border border-amber-200/80 p-3 text-xs text-slate-700 whitespace-pre-wrap leading-relaxed font-sans max-h-40 overflow-y-auto select-all"></pre>
+    </div>
+  </section>
+</div>
+
+<footer class="bg-dawn-sand/70 border-t border-amber-200/70 px-5 sm:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
+  <span id="footNote">الأوقات محسوبة حسب دولتك. شاركوا الملخص في المجموعة.</span>
+  <span class="font-semibold">«اللهم بارك لأمتي في بكورها» ✦</span>
+</footer>
+</section>
+</main>
+</div>
+
+<!-- نافذة التسجيل الأول -->
+<div id="onb" class="hidden fixed inset-0 z-[60] overflow-y-auto bg-dawn-deep/90" role="dialog" aria-modal="true" aria-labelledby="onbTitle" dir="rtl" lang="ar">
+  <div class="min-h-full flex items-center justify-center p-4" style="padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)">
+    <form id="onbForm" novalidate class="w-full max-w-md rounded-3xl bg-white p-6 sm:p-7 shadow-2xl border border-amber-200/80 space-y-4">
+      <div class="text-center space-y-1.5">
+        <p class="text-amber-500 text-lg">✦</p>
+        <h2 id="onbTitle" class="font-display text-3xl font-bold text-dawn-indigo">حيّاك الله</h2>
+        <p id="onbSub" class="text-sm text-slate-500 leading-relaxed">أدخل بياناتك مرة واحدة لنبدأ التحدي باسمك وبتوقيت بلدك.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="fFirst" class="block text-xs font-bold mb-1">الاسم</label>
+          <input id="fFirst" type="text" maxlength="30" autocomplete="given-name" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-amber-200/90 focus:border-amber-500 outline-none text-sm">
+        </div>
+        <div>
+          <label for="fLast" class="block text-xs font-bold mb-1">اللقب</label>
+          <input id="fLast" type="text" maxlength="30" autocomplete="family-name" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-amber-200/90 focus:border-amber-500 outline-none text-sm">
+        </div>
+      </div>
+      <div>
+        <label for="fEmail" class="block text-xs font-bold mb-1">البريد الإلكتروني (Gmail)</label>
+        <input id="fEmail" type="email" dir="ltr" inputmode="email" maxlength="80" autocomplete="email" placeholder="name@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-amber-200/90 focus:border-amber-500 outline-none text-sm text-left">
+        <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">الدخول بحساب Google غير متاح داخل هذه الصفحة، لذلك اكتب بريدك يدويًا.</p>
+      </div>
+      <div>
+        <label for="fCountry" class="block text-xs font-bold mb-1">الدولة</label>
+        <select id="fCountry" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-amber-200/90 focus:border-amber-500 outline-none text-sm"></select>
+        <p id="fPrev" class="text-xs text-slate-600 mt-1.5 leading-relaxed tnum"></p>
+      </div>
+      <p id="fErr" class="hidden text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+      <p id="fStore" class="text-[11px] text-slate-500 leading-relaxed"></p>
+      <div class="flex items-center gap-2">
+        <button type="submit" class="flex-1 px-4 py-3 rounded-2xl bg-gradient-to-l from-amber-400 to-yellow-500 text-dawn-deep font-bold text-sm shadow-lg shadow-amber-500/25">ابدأ التحدي</button>
+        <button id="onbCancel" type="button" class="hidden px-4 py-3 rounded-2xl bg-white text-slate-700 border border-slate-200 font-bold text-sm">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- رسالة بعد تسجيل الفجر -->
+<div id="msgModal" class="hidden fixed inset-0 z-[60] overflow-y-auto bg-dawn-deep/90" role="dialog" aria-modal="true" aria-labelledby="mmTitle" dir="rtl" lang="ar">
+  <div class="min-h-full flex items-center justify-center p-4" style="padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)">
+    <div class="w-full max-w-lg space-y-4">
+      <p id="mmTitle" class="text-center font-display text-2xl sm:text-3xl font-bold text-amber-100"></p>
+      <div id="mmCard" class="verse-card rounded-3xl text-amber-50 px-6 py-8 sm:px-10 sm:py-10 shadow-2xl"></div>
+      <div class="flex justify-center"><button id="mmClose" type="button" class="px-8 py-3 rounded-2xl bg-gradient-to-l from-amber-400 to-yellow-500 text-dawn-deep font-bold text-sm shadow-lg">آمين</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- جائزة الختمة -->
+<div id="rewardModal" class="hidden fixed inset-0 z-[60] overflow-y-auto bg-dawn-deep/90" role="dialog" aria-modal="true" aria-labelledby="rwTitle" dir="rtl" lang="ar">
+  <div class="min-h-full flex items-center justify-center p-4" style="padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)">
+    <div class="verse-card w-full max-w-md rounded-3xl text-amber-50 px-6 py-9 sm:px-9 text-center space-y-4 shadow-2xl">
+      <p class="text-amber-300 text-2xl">✦</p>
+      <h2 id="rwTitle" class="font-display text-3xl font-bold text-amber-100"></h2>
+      <p id="rwSub" class="text-sm leading-relaxed text-indigo-100/90"></p>
+      <p class="text-sm leading-relaxed text-indigo-100/90">جائزتك سورة <strong class="text-amber-200">يس</strong>. اقرأها بعد صلاة الفجر لبركة اليوم.</p>
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-2">
+        <button id="rwRead" type="button" class="px-6 py-3 rounded-2xl bg-gradient-to-l from-amber-400 to-yellow-500 text-dawn-deep font-bold text-sm shadow-lg">اقرأ سورة يس الآن</button>
+        <button id="rwLater" type="button" class="px-6 py-3 rounded-2xl bg-white/10 border border-white/20 text-amber-100 font-bold text-sm">لاحقًا</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- سورة يس -->
+<div id="yasModal" class="hidden fixed inset-0 z-[60] bg-dawn-cream overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="yasTitle" dir="rtl" lang="ar" style="background:#FDFBF7">
+  <div class="sticky top-0 z-10 bg-dawn-deep text-amber-50 flex items-center justify-between gap-3 px-4 sm:px-8 py-3" style="padding-top:calc(env(safe-area-inset-top,0px) + 12px)">
+    <div class="min-w-0">
+      <h2 id="yasTitle" class="font-display text-2xl font-bold leading-tight">سورة يس</h2>
+      <p class="text-[11px] sm:text-xs text-indigo-200 truncate">اقرأها بعد صلاة الفجر لبركة اليوم</p>
+    </div>
+    <button id="yasClose" type="button" class="shrink-0 px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-amber-100 text-sm font-bold">إغلاق</button>
+  </div>
+  <div class="max-w-2xl mx-auto px-5 sm:px-8 py-8" style="padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)">
+    <p class="quran text-center text-2xl sm:text-3xl text-dawn-indigo mb-6">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>
+    <div id="yasBody" class="quran quran-body text-dawn-indigo"></div>
+    <p class="quran text-center text-2xl text-dawn-indigo mt-8">صَدَقَ ٱللَّهُ ٱلۡعَظِيمُ</p>
+  </div>
+</div>
+
+<div id="toast" class="hidden fixed z-[70] inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-96" style="bottom:calc(env(safe-area-inset-bottom,0px) + 16px)">
+  <div id="toastMsg" class="rounded-2xl px-4 py-3 text-sm font-semibold border shadow-lg"></div>
+</div>
+
+<script>
+(function(){
+var KEY="fajr_v4",OLD="fajr_v3",N=30,H=36e5,DAY=864e5;
+//TIMES-START
+var C=[
+{id:"tn",n:"تونس",city:"تونس العاصمة",lat:36.8065,lng:10.1815,tz:"Africa/Tunis",a:18,g:"المغرب العربي"},
+{id:"dz",n:"الجزائر",city:"الجزائر العاصمة",lat:36.7538,lng:3.0588,tz:"Africa/Algiers",a:18,g:"المغرب العربي"},
+{id:"ma",n:"المغرب",city:"الرباط",lat:34.0209,lng:-6.8416,tz:"Africa/Casablanca",a:19,g:"المغرب العربي"},
+{id:"ly",n:"ليبيا",city:"طرابلس",lat:32.8872,lng:13.1913,tz:"Africa/Tripoli",a:18,g:"المغرب العربي"},
+{id:"mr",n:"موريتانيا",city:"نواكشوط",lat:18.0735,lng:-15.9582,tz:"Africa/Nouakchott",a:18,g:"المغرب العربي"},
+{id:"eg",n:"مصر",city:"القاهرة",lat:30.0444,lng:31.2357,tz:"Africa/Cairo",a:19.5,g:"وادي النيل والقرن الأفريقي"},
+{id:"sd",n:"السودان",city:"الخرطوم",lat:15.5007,lng:32.5599,tz:"Africa/Khartoum",a:19.5,g:"وادي النيل والقرن الأفريقي"},
+{id:"so",n:"الصومال",city:"مقديشو",lat:2.0469,lng:45.3182,tz:"Africa/Mogadishu",a:18,g:"وادي النيل والقرن الأفريقي"},
+{id:"dj",n:"جيبوتي",city:"جيبوتي",lat:11.5721,lng:43.1456,tz:"Africa/Djibouti",a:18,g:"وادي النيل والقرن الأفريقي"},
+{id:"km",n:"جزر القمر",city:"موروني",lat:-11.7172,lng:43.2473,tz:"Indian/Comoro",a:18,g:"وادي النيل والقرن الأفريقي"},
+{id:"ps",n:"فلسطين",city:"القدس",lat:31.7683,lng:35.2137,tz:"Asia/Hebron",a:18,g:"الشام والعراق"},
+{id:"jo",n:"الأردن",city:"عمّان",lat:31.9454,lng:35.9284,tz:"Asia/Amman",a:18,g:"الشام والعراق"},
+{id:"lb",n:"لبنان",city:"بيروت",lat:33.8938,lng:35.5018,tz:"Asia/Beirut",a:18,g:"الشام والعراق"},
+{id:"sy",n:"سوريا",city:"دمشق",lat:33.5138,lng:36.2765,tz:"Asia/Damascus",a:18,g:"الشام والعراق"},
+{id:"iq",n:"العراق",city:"بغداد",lat:33.3152,lng:44.3661,tz:"Asia/Baghdad",a:18,g:"الشام والعراق"},
+{id:"sa",n:"السعودية",city:"الرياض",lat:24.7136,lng:46.6753,tz:"Asia/Riyadh",a:18.5,g:"الخليج واليمن"},
+{id:"ae",n:"الإمارات",city:"أبوظبي",lat:24.4539,lng:54.3773,tz:"Asia/Dubai",a:18.2,g:"الخليج واليمن"},
+{id:"qa",n:"قطر",city:"الدوحة",lat:25.2854,lng:51.531,tz:"Asia/Qatar",a:18,g:"الخليج واليمن"},
+{id:"kw",n:"الكويت",city:"مدينة الكويت",lat:29.3759,lng:47.9774,tz:"Asia/Kuwait",a:18,g:"الخليج واليمن"},
+{id:"bh",n:"البحرين",city:"المنامة",lat:26.2285,lng:50.586,tz:"Asia/Bahrain",a:18,g:"الخليج واليمن"},
+{id:"om",n:"عُمان",city:"مسقط",lat:23.588,lng:58.3829,tz:"Asia/Muscat",a:18,g:"الخليج واليمن"},
+{id:"ye",n:"اليمن",city:"صنعاء",lat:15.3694,lng:44.191,tz:"Asia/Aden",a:18,g:"الخليج واليمن"}];
+var byId={};C.forEach(function(c){byId[c.id]=c});
+var cur=byId.tn,SUN_ANGLE=0.833,fmts={};
+function rad(x){return x*Math.PI/180}
+function deg(x){return x*180/Math.PI}
+function parts(ms,c){
+  c=c||cur;var f=fmts[c.tz];
+  if(!f){f=fmts[c.tz]=new Intl.DateTimeFormat("en-GB",{timeZone:c.tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+  var o={};f.formatToParts(new Date(ms)).forEach(function(p){o[p.type]=p.value});return o}
+function keyOf(ms,c){var o=parts(ms,c);return o.year+"-"+o.month+"-"+o.day}
+function keyMs(k){var p=k.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function keyAdd(k,n){return new Date(keyMs(k)+n*DAY).toISOString().slice(0,10)}
+function dayDiff(a,b){return Math.round((keyMs(a)-keyMs(b))/DAY)}
+function solar(k){
+  var jd=keyMs(k)/DAY+2440587.5+0.5,D=jd-2451545;
+  var g=(357.529+0.98560028*D)%360,q=(280.459+0.98564736*D)%360;
+  var L=(q+1.915*Math.sin(rad(g))+0.02*Math.sin(rad(2*g)))%360;
+  var e=23.439-3.6e-7*D;
+  var RA=deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15;
+  RA=((RA%24)+24)%24;
+  var eqt=q/15-RA;while(eqt>12)eqt-=24;while(eqt<-12)eqt+=24;
+  return{decl:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:eqt}}
+function hourAngle(a,decl,lat){
+  var c=(-Math.sin(rad(a))-Math.sin(rad(decl))*Math.sin(rad(lat)))/(Math.cos(rad(decl))*Math.cos(rad(lat)));
+  return deg(Math.acos(Math.max(-1,Math.min(1,c))))/15}
+function dayTimes(k,c){
+  c=c||cur;var s=solar(k),base=keyMs(k),tr=12-s.eqt-c.lng/15;
+  return{fajr:base+(tr-hourAngle(c.a,s.decl,c.lat))*H,sr:base+(tr-hourAngle(SUN_ANGLE,s.decl,c.lat))*H,ss:base+(tr+hourAngle(SUN_ANGLE,s.decl,c.lat))*H}}
+function timesFor(k,c){
+  var cur2=dayTimes(k,c),prev=dayTimes(keyAdd(k,-1),c),night=cur2.fajr-prev.ss;
+  return{ws:prev.ss+0.75*night,fajr:cur2.fajr,sr:cur2.sr}}
+//TIMES-END
+
+function p2(n){return n<10?"0"+n:""+n}
+function fmtT(ms,c){var o=parts(ms,c);return o.hour+":"+o.minute}
+function fmtC(ms){var t=Math.max(0,Math.floor(ms/1000));return p2(Math.floor(t/3600))+":"+p2(Math.floor(t%3600/60))+":"+p2(t%60)}
+function arNum(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+
+var M=[
+{k:"حديث",t:"مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ",s:"رواه مسلم"},
+{k:"آية",t:"أَقِمِ ٱلصَّلَوٰةَ لِدُلُوكِ ٱلشَّمۡسِ إِلَىٰ غَسَقِ ٱلَّيۡلِ وَقُرۡءَانَ ٱلۡفَجۡرِۖ إِنَّ قُرۡءَانَ ٱلۡفَجۡرِ كَانَ مَشۡهُودٗا",s:"سورة الإسراء · الآية 78"},
+{k:"حديث",t:"رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا",s:"رواه مسلم"},
+{k:"آية",t:"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",s:"سورة البقرة · الآية 152"},
+{k:"حديث",t:"مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ",s:"متفق عليه"},
+{k:"آية",t:"ٱلَّذِينَ ءَامَنُواْ وَتَطۡمَئِنُّ قُلُوبُهُم بِذِكۡرِ ٱللَّهِۗ أَلَا بِذِكۡرِ ٱللَّهِ تَطۡمَئِنُّ ٱلۡقُلُوبُ",s:"سورة الرعد · الآية 28"},
+{k:"حديث",t:"مَنْ صَلَّى الصُّبْحَ فِي جَمَاعَةٍ فَكَأَنَّمَا صَلَّى اللَّيْلَ كُلَّهُ",s:"رواه مسلم"},
+{k:"آية",t:"وَمَن يَتَّقِ ٱللَّهَ يَجۡعَل لَّهُۥ مَخۡرَجٗا وَيَرۡزُقۡهُ مِنۡ حَيۡثُ لَا يَحۡتَسِبُۚ وَمَن يَتَوَكَّلۡ عَلَى ٱللَّهِ فَهُوَ حَسۡبُهُۥٓۚ",s:"سورة الطلاق · من الآيتين 2 و3"},
+{k:"حديث",t:"اللَّهُمَّ بَارِكْ لِأُمَّتِي فِي بُكُورِهَا",s:"رواه أبو داود والترمذي"},
+{k:"آية",t:"وَإِذۡ تَأَذَّنَ رَبُّكُمۡ لَئِن شَكَرۡتُمۡ لَأَزِيدَنَّكُمۡۖ",s:"سورة إبراهيم · من الآية 7"},
+{k:"حديث",t:"أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",s:"متفق عليه"},
+{k:"آية",t:"يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",s:"سورة البقرة · الآية 153"},
+{k:"حديث",t:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",s:"متفق عليه"},
+{k:"آية",t:"إِنَّنِيٓ أَنَا ٱللَّهُ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱعۡبُدۡنِي وَأَقِمِ ٱلصَّلَوٰةَ لِذِكۡرِيٓ",s:"سورة طه · الآية 14"},
+{k:"حديث",t:"الطُّهُورُ شَطْرُ الْإِيمَانِ",s:"رواه مسلم"},
+{k:"آية",t:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",s:"سورة البقرة · من الآية 286"},
+{k:"حديث",t:"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",s:"رواه الترمذي"},
+{k:"آية",t:"سَلَٰمٞ قَوۡلٗا مِّن رَّبّٖ رَّحِيمٖ",s:"سورة يس · الآية 58"},
+{k:"حديث",t:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",s:"رواه البخاري"},
+{k:"آية",t:"وَأَقِمِ ٱلصَّلَوٰةَ طَرَفَيِ ٱلنَّهَارِ وَزُلَفٗا مِّنَ ٱلَّيۡلِۚ",s:"سورة هود · من الآية 114"},
+{k:"حديث",t:"الدُّعَاءُ هُوَ الْعِبَادَةُ",s:"رواه الترمذي وأبو داود"},
+{k:"آية",t:"إِنَّمَآ أَمۡرُهُۥٓ إِذَآ أَرَادَ شَيۡـًٔا أَن يَقُولَ لَهُۥ كُن فَيَكُونُ",s:"سورة يس · الآية 82"},
+{k:"حديث",t:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",s:"رواه مسلم"},
+{k:"حديث",t:"الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ",s:"رواه مسلم"},
+{k:"حديث",t:"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",s:"متفق عليه"},
+{k:"حديث",t:"كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",s:"متفق عليه"},
+{k:"حديث",t:"مَنْ قَالَ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ وَإِنْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ",s:"متفق عليه"},
+{k:"حديث",t:"إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",s:"رواه مسلم"},
+{k:"حديث",t:"الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ",s:"متفق عليه"},
+{k:"آية",t:"فَسُبۡحَٰنَ ٱلَّذِي بِيَدِهِۦ مَلَكُوتُ كُلِّ شَيۡءٖ وَإِلَيۡهِ تُرۡجَعُونَ",s:"سورة يس · الآية 83"}];
+
+var YAS=["يسٓ","وَٱلۡقُرۡءَانِ ٱلۡحَكِيمِ","إِنَّكَ لَمِنَ ٱلۡمُرۡسَلِينَ","عَلَىٰ صِرَٰطٖ مُّسۡتَقِيمٖ","تَنزِيلَ ٱلۡعَزِيزِ ٱلرَّحِيمِ","لِتُنذِرَ قَوۡمٗا مَّآ أُنذِرَ ءَابَآؤُهُمۡ فَهُمۡ غَٰفِلُونَ","لَقَدۡ حَقَّ ٱلۡقَوۡلُ عَلَىٰٓ أَكۡثَرِهِمۡ فَهُمۡ لَا يُؤۡمِنُونَ","إِنَّا جَعَلۡنَا فِيٓ أَعۡنَٰقِهِمۡ أَغۡلَٰلٗا فَهِيَ إِلَى ٱلۡأَذۡقَانِ فَهُم مُّقۡمَحُونَ","وَجَعَلۡنَا مِنۢ بَيۡنِ أَيۡدِيهِمۡ سَدّٗا وَمِنۡ خَلۡفِهِمۡ سَدّٗا فَأَغۡشَيۡنَٰهُمۡ فَهُمۡ لَا يُبۡصِرُونَ","وَسَوَآءٌ عَلَيۡهِمۡ ءَأَنذَرۡتَهُمۡ أَمۡ لَمۡ تُنذِرۡهُمۡ لَا يُؤۡمِنُونَ","إِنَّمَا تُنذِرُ مَنِ ٱتَّبَعَ ٱلذِّكۡرَ وَخَشِيَ ٱلرَّحۡمَٰنَ بِٱلۡغَيۡبِۖ فَبَشِّرۡهُ بِمَغۡفِرَةٖ وَأَجۡرٖ كَرِيمٍ","إِنَّا نَحۡنُ نُحۡيِ ٱلۡمَوۡتَىٰ وَنَكۡتُبُ مَا قَدَّمُواْ وَءَاثَٰرَهُمۡۚ وَكُلَّ شَيۡءٍ أَحۡصَيۡنَٰهُ فِيٓ إِمَامٖ مُّبِينٖ","وَٱضۡرِبۡ لَهُم مَّثَلًا أَصۡحَٰبَ ٱلۡقَرۡيَةِ إِذۡ جَآءَهَا ٱلۡمُرۡسَلُونَ","إِذۡ أَرۡسَلۡنَآ إِلَيۡهِمُ ٱثۡنَيۡنِ فَكَذَّبُوهُمَا فَعَزَّزۡنَا بِثَالِثٖ فَقَالُوٓاْ إِنَّآ إِلَيۡكُم مُّرۡسَلُونَ","قَالُواْ مَآ أَنتُمۡ إِلَّا بَشَرٞ مِّثۡلُنَا وَمَآ أَنزَلَ ٱلرَّحۡمَٰنُ مِن شَيۡءٍ إِنۡ أَنتُمۡ إِلَّا تَكۡذِبُونَ","قَالُواْ رَبُّنَا يَعۡلَمُ إِنَّآ إِلَيۡكُمۡ لَمُرۡسَلُونَ","وَمَا عَلَيۡنَآ إِلَّا ٱلۡبَلَٰغُ ٱلۡمُبِينُ","قَالُوٓاْ إِنَّا تَطَيَّرۡنَا بِكُمۡۖ لَئِن لَّمۡ تَنتَهُواْ لَنَرۡجُمَنَّكُمۡ وَلَيَمَسَّنَّكُم مِّنَّا عَذَابٌ أَلِيمٞ","قَالُواْ طَٰٓئِرُكُم مَّعَكُمۡ أَئِن ذُكِّرۡتُمۚ بَلۡ أَنتُمۡ قَوۡمٞ مُّسۡرِفُونَ","وَجَآءَ مِنۡ أَقۡصَا ٱلۡمَدِينَةِ رَجُلٞ يَسۡعَىٰ قَالَ يَٰقَوۡمِ ٱتَّبِعُواْ ٱلۡمُرۡسَلِينَ","ٱتَّبِعُواْ مَن لَّا يَسۡـَٔلُكُمۡ أَجۡرٗا وَهُم مُّهۡتَدُونَ","وَمَا لِيَ لَآ أَعۡبُدُ ٱلَّذِي فَطَرَنِي وَإِلَيۡهِ تُرۡجَعُونَ","ءَأَتَّخِذُ مِن دُونِهِۦٓ ءَالِهَةً إِن يُرِدۡنِ ٱلرَّحۡمَٰنُ بِضُرّٖ لَّا تُغۡنِ عَنِّي شَفَٰعَتُهُمۡ شَيۡـٔٗا وَلَا يُنقِذُونِ","إِنِّيٓ إِذٗا لَّفِي ضَلَٰلٖ مُّبِينٍ","إِنِّيٓ ءَامَنتُ بِرَبِّكُمۡ فَٱسۡمَعُونِ","قِيلَ ٱدۡخُلِ ٱلۡجَنَّةَۖ قَالَ يَٰلَيۡتَ قَوۡمِي يَعۡلَمُونَ","بِمَا غَفَرَ لِي رَبِّي وَجَعَلَنِي مِنَ ٱلۡمُكۡرَمِينَ","وَمَآ أَنزَلۡنَا عَلَىٰ قَوۡمِهِۦ مِنۢ بَعۡدِهِۦ مِن جُندٖ مِّنَ ٱلسَّمَآءِ وَمَا كُنَّا مُنزِلِينَ","إِن كَانَتۡ إِلَّا صَيۡحَةٗ وَٰحِدَةٗ فَإِذَا هُمۡ خَٰمِدُونَ","يَٰحَسۡرَةً عَلَى ٱلۡعِبَادِۚ مَا يَأۡتِيهِم مِّن رَّسُولٍ إِلَّا كَانُواْ بِهِۦ يَسۡتَهۡزِءُونَ","أَلَمۡ يَرَوۡاْ كَمۡ أَهۡلَكۡنَا قَبۡلَهُم مِّنَ ٱلۡقُرُونِ أَنَّهُمۡ إِلَيۡهِمۡ لَا يَرۡجِعُونَ","وَإِن كُلّٞ لَّمَّا جَمِيعٞ لَّدَيۡنَا مُحۡضَرُونَ","وَءَايَةٞ لَّهُمُ ٱلۡأَرۡضُ ٱلۡمَيۡتَةُ أَحۡيَيۡنَٰهَا وَأَخۡرَجۡنَا مِنۡهَا حَبّٗا فَمِنۡهُ يَأۡكُلُونَ","وَجَعَلۡنَا فِيهَا جَنَّٰتٖ مِّن نَّخِيلٖ وَأَعۡنَٰبٖ وَفَجَّرۡنَا فِيهَا مِنَ ٱلۡعُيُونِ","لِيَأۡكُلُواْ مِن ثَمَرِهِۦ وَمَا عَمِلَتۡهُ أَيۡدِيهِمۡۚ أَفَلَا يَشۡكُرُونَ","سُبۡحَٰنَ ٱلَّذِي خَلَقَ ٱلۡأَزۡوَٰجَ كُلَّهَا مِمَّا تُنۢبِتُ ٱلۡأَرۡضُ وَمِنۡ أَنفُسِهِمۡ وَمِمَّا لَا يَعۡلَمُونَ","وَءَايَةٞ لَّهُمُ ٱلَّيۡلُ نَسۡلَخُ مِنۡهُ ٱلنَّهَارَ فَإِذَا هُم مُّظۡلِمُونَ","وَٱلشَّمۡسُ تَجۡرِي لِمُسۡتَقَرّٖ لَّهَاۚ ذَٰلِكَ تَقۡدِيرُ ٱلۡعَزِيزِ ٱلۡعَلِيمِ","وَٱلۡقَمَرَ قَدَّرۡنَٰهُ مَنَازِلَ حَتَّىٰ عَادَ كَٱلۡعُرۡجُونِ ٱلۡقَدِيمِ","لَا ٱلشَّمۡسُ يَنۢبَغِي لَهَآ أَن تُدۡرِكَ ٱلۡقَمَرَ وَلَا ٱلَّيۡلُ سَابِقُ ٱلنَّهَارِۚ وَكُلّٞ فِي فَلَكٖ يَسۡبَحُونَ","وَءَايَةٞ لَّهُمۡ أَنَّا حَمَلۡنَا ذُرِّيَّتَهُمۡ فِي ٱلۡفُلۡكِ ٱلۡمَشۡحُونِ","وَخَلَقۡنَا لَهُم مِّن مِّثۡلِهِۦ مَا يَرۡكَبُونَ","وَإِن نَّشَأۡ نُغۡرِقۡهُمۡ فَلَا صَرِيخَ لَهُمۡ وَلَا هُمۡ يُنقَذُونَ","إِلَّا رَحۡمَةٗ مِّنَّا وَمَتَٰعًا إِلَىٰ حِينٖ","وَإِذَا قِيلَ لَهُمُ ٱتَّقُواْ مَا بَيۡنَ أَيۡدِيكُمۡ وَمَا خَلۡفَكُمۡ لَعَلَّكُمۡ تُرۡحَمُونَ","وَمَا تَأۡتِيهِم مِّنۡ ءَايَةٖ مِّنۡ ءَايَٰتِ رَبِّهِمۡ إِلَّا كَانُواْ عَنۡهَا مُعۡرِضِينَ","وَإِذَا قِيلَ لَهُمۡ أَنفِقُواْ مِمَّا رَزَقَكُمُ ٱللَّهُ قَالَ ٱلَّذِينَ كَفَرُواْ لِلَّذِينَ ءَامَنُوٓاْ أَنُطۡعِمُ مَن لَّوۡ يَشَآءُ ٱللَّهُ أَطۡعَمَهُۥٓ إِنۡ أَنتُمۡ إِلَّا فِي ضَلَٰلٖ مُّبِينٖ","وَيَقُولُونَ مَتَىٰ هَٰذَا ٱلۡوَعۡدُ إِن كُنتُمۡ صَٰدِقِينَ","مَا يَنظُرُونَ إِلَّا صَيۡحَةٗ وَٰحِدَةٗ تَأۡخُذُهُمۡ وَهُمۡ يَخِصِّمُونَ","فَلَا يَسۡتَطِيعُونَ تَوۡصِيَةٗ وَلَآ إِلَىٰٓ أَهۡلِهِمۡ يَرۡجِعُونَ","وَنُفِخَ فِي ٱلصُّورِ فَإِذَا هُم مِّنَ ٱلۡأَجۡدَاثِ إِلَىٰ رَبِّهِمۡ يَنسِلُونَ","قَالُواْ يَٰوَيۡلَنَا مَنۢ بَعَثَنَا مِن مَّرۡقَدِنَاۜۗ هَٰذَا مَا وَعَدَ ٱلرَّحۡمَٰنُ وَصَدَقَ ٱلۡمُرۡسَلُونَ","إِن كَانَتۡ إِلَّا صَيۡحَةٗ وَٰحِدَةٗ فَإِذَا هُمۡ جَمِيعٞ لَّدَيۡنَا مُحۡضَرُونَ","فَٱلۡيَوۡمَ لَا تُظۡلَمُ نَفۡسٞ شَيۡـٔٗا وَلَا تُجۡزَوۡنَ إِلَّا مَا كُنتُمۡ تَعۡمَلُونَ","إِنَّ أَصۡحَٰبَ ٱلۡجَنَّةِ ٱلۡيَوۡمَ فِي شُغُلٖ فَٰكِهُونَ","هُمۡ وَأَزۡوَٰجُهُمۡ فِي ظِلَٰلٍ عَلَى ٱلۡأَرَآئِكِ مُتَّكِـُٔونَ","لَهُمۡ فِيهَا فَٰكِهَةٞ وَلَهُم مَّا يَدَّعُونَ","سَلَٰمٞ قَوۡلٗا مِّن رَّبّٖ رَّحِيمٖ","وَٱمۡتَٰزُواْ ٱلۡيَوۡمَ أَيُّهَا ٱلۡمُجۡرِمُونَ","أَلَمۡ أَعۡهَدۡ إِلَيۡكُمۡ يَٰبَنِيٓ ءَادَمَ أَن لَّا تَعۡبُدُواْ ٱلشَّيۡطَٰنَۖ إِنَّهُۥ لَكُمۡ عَدُوّٞ مُّبِينٞ","وَأَنِ ٱعۡبُدُونِيۚ هَٰذَا صِرَٰطٞ مُّسۡتَقِيمٞ","وَلَقَدۡ أَضَلَّ مِنكُمۡ جِبِلّٗا كَثِيرًاۖ أَفَلَمۡ تَكُونُواْ تَعۡقِلُونَ","هَٰذِهِۦ جَهَنَّمُ ٱلَّتِي كُنتُمۡ تُوعَدُونَ","ٱصۡلَوۡهَا ٱلۡيَوۡمَ بِمَا كُنتُمۡ تَكۡفُرُونَ","ٱلۡيَوۡمَ نَخۡتِمُ عَلَىٰٓ أَفۡوَٰهِهِمۡ وَتُكَلِّمُنَآ أَيۡدِيهِمۡ وَتَشۡهَدُ أَرۡجُلُهُم بِمَا كَانُواْ يَكۡسِبُونَ","وَلَوۡ نَشَآءُ لَطَمَسۡنَا عَلَىٰٓ أَعۡيُنِهِمۡ فَٱسۡتَبَقُواْ ٱلصِّرَٰطَ فَأَنَّىٰ يُبۡصِرُونَ","وَلَوۡ نَشَآءُ لَمَسَخۡنَٰهُمۡ عَلَىٰ مَكَانَتِهِمۡ فَمَا ٱسۡتَطَٰعُواْ مُضِيّٗا وَلَا يَرۡجِعُونَ","وَمَن نُّعَمِّرۡهُ نُنَكِّسۡهُ فِي ٱلۡخَلۡقِۚ أَفَلَا يَعۡقِلُونَ","وَمَا عَلَّمۡنَٰهُ ٱلشِّعۡرَ وَمَا يَنۢبَغِي لَهُۥٓۚ إِنۡ هُوَ إِلَّا ذِكۡرٞ وَقُرۡءَانٞ مُّبِينٞ","لِّيُنذِرَ مَن كَانَ حَيّٗا وَيَحِقَّ ٱلۡقَوۡلُ عَلَى ٱلۡكَٰفِرِينَ","أَوَلَمۡ يَرَوۡاْ أَنَّا خَلَقۡنَا لَهُم مِّمَّا عَمِلَتۡ أَيۡدِينَآ أَنۡعَٰمٗا فَهُمۡ لَهَا مَٰلِكُونَ","وَذَلَّلۡنَٰهَا لَهُمۡ فَمِنۡهَا رَكُوبُهُمۡ وَمِنۡهَا يَأۡكُلُونَ","وَلَهُمۡ فِيهَا مَنَٰفِعُ وَمَشَارِبُۚ أَفَلَا يَشۡكُرُونَ","وَٱتَّخَذُواْ مِن دُونِ ٱللَّهِ ءَالِهَةٗ لَّعَلَّهُمۡ يُنصَرُونَ","لَا يَسۡتَطِيعُونَ نَصۡرَهُمۡ وَهُمۡ لَهُمۡ جُندٞ مُّحۡضَرُونَ","فَلَا يَحۡزُنكَ قَوۡلُهُمۡۘ إِنَّا نَعۡلَمُ مَا يُسِرُّونَ وَمَا يُعۡلِنُونَ","أَوَلَمۡ يَرَ ٱلۡإِنسَٰنُ أَنَّا خَلَقۡنَٰهُ مِن نُّطۡفَةٖ فَإِذَا هُوَ خَصِيمٞ مُّبِينٞ","وَضَرَبَ لَنَا مَثَلٗا وَنَسِيَ خَلۡقَهُۥۖ قَالَ مَن يُحۡيِ ٱلۡعِظَٰمَ وَهِيَ رَمِيمٞ","قُلۡ يُحۡيِيهَا ٱلَّذِيٓ أَنشَأَهَآ أَوَّلَ مَرَّةٖۖ وَهُوَ بِكُلِّ خَلۡقٍ عَلِيمٌ","ٱلَّذِي جَعَلَ لَكُم مِّنَ ٱلشَّجَرِ ٱلۡأَخۡضَرِ نَارٗا فَإِذَآ أَنتُم مِّنۡهُ تُوقِدُونَ","أَوَلَيۡسَ ٱلَّذِي خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَ بِقَٰدِرٍ عَلَىٰٓ أَن يَخۡلُقَ مِثۡلَهُمۚ بَلَىٰ وَهُوَ ٱلۡخَلَّٰقُ ٱلۡعَلِيمُ","إِنَّمَآ أَمۡرُهُۥٓ إِذَآ أَرَادَ شَيۡـًٔا أَن يَقُولَ لَهُۥ كُن فَيَكُونُ","فَسُبۡحَٰنَ ٱلَّذِي بِيَدِهِۦ مَلَكُوتُ كُلِّ شَيۡءٖ وَإِلَيۡهِ تُرۡجَعُونَ"];
+
+var Q=[[0,0,"«مَن صلّى الصبح فهو في ذمّة الله» (رواه مسلم) — سجّل فجر اليوم لتبدأ."],[1,6,"بداية مباركة! الثبات في الأيام الأولى يصنع الفارق."],[7,14,"ما شاء الله! تجاوزتَ الأسبوع الأول وبدأت العادة تترسّخ."],[15,29,"همّة عالية! أنت في النصف المتألق من التحدي، واصل."],[30,30,"مبارك إتمام التحدي كاملًا 30/30! تقبّل الله منك."]];
+
+var st={profile:null,start:"",days:[],members:[],khatm:0,rewarded:false,updated:0};
+function loadLocal(){
+  var s=null;
+  try{s=localStorage.getItem(KEY)}catch(e){}
+  if(s){try{return JSON.parse(s)}catch(e){}}
+  try{var o=localStorage.getItem(OLD);if(o){var p=JSON.parse(o);return{profile:null,start:p.start||"",days:p.days,members:p.members}}}catch(e){}
+  return null}
+function fixState(){
+  if(!st||typeof st!=="object")st={};
+  if(!st.days||st.days.length!==N)st.days=Array(N).fill(false);
+  if(!st.members||!st.members.length)st.members=[{id:"me",name:"أنا",last:"",count:0}];
+  if(st.members[0].id!=="me")st.members.unshift({id:"me",name:"أنا",last:"",count:0});
+  if(typeof st.khatm!=="number")st.khatm=0;
+  st.rewarded=!!st.rewarded;
+  if(typeof st.start!=="string")st.start="";
+  if(!st.profile||!byId[st.profile.country])st.profile=null;
+  st.updated=st.updated||0}
+var loc=loadLocal();if(loc)st=loc;fixState();
+function setCountry(id){cur=byId[id]||byId.tn;tcKey="";tcV=null}
+if(st.profile)setCountry(st.profile.country);
+
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+var lastJson="",ref=null,dbReady=false,pushT=0,pushing=false,again=false;
+function jsonOf(){return JSON.stringify({p:st.profile,s:st.start,d:st.days,m:st.members,k:st.khatm,r:st.rewarded})}
+function body(){return{profile:st.profile,start:st.start,days:st.days,members:st.members,khatm:st.khatm,rewarded:st.rewarded,updated:st.updated}}
+function push(){
+  if(!ref||!dbReady)return;
+  if(pushing){again=true;return}
+  pushing=true;
+  var p;try{p=ref.set(JSON.parse(JSON.stringify(body())))}catch(e){pushing=false;return}
+  p.then(function(){},function(){dbReady=false;updateStore()}).then(function(){pushing=false;if(again){again=false;push()}})}
+function save(){
+  var j=jsonOf();if(j===lastJson)return;
+  lastJson=j;st.updated=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(body()))}catch(e){}
+  clearTimeout(pushT);pushT=setTimeout(push,800)}
+function updateStore(){
+  $("fStore").textContent=dbReady?"بياناتك محفوظة في حسابك وتبقى خاصة بك، لا يراها أحد.":"بياناتك محفوظة على هذا الجهاز فقط."}
+
+var tcKey="",tcV=null;
+function ctx(){
+  var now=Date.now(),key=keyOf(now),ck=cur.id+key;
+  if(tcKey!==ck){tcV=timesFor(key);tcKey=ck}
+  if(!st.start&&st.profile)st.start=now>=tcV.sr?keyAdd(key,1):key;
+  var idx=st.start?dayDiff(key,st.start):-1,T=tcV,inRange=idx>=0&&idx<N,reg=inRange&&!!st.days[idx];
+  var open=inRange&&now>=T.ws&&now<T.sr,ph;
+  if(idx<0)ph="pre";else if(idx>=N)ph="end";else if(reg)ph="done";else if(now<T.ws)ph="wait";else if(now<T.sr)ph="open";else ph="closed";
+  return{now:now,key:key,idx:idx,T:T,ph:ph,open:open,reg:reg}}
+function blockMsg(c){
+  if(!st.profile)return"أكمل بياناتك أولًا.";
+  if(c.idx<0)return"يبدأ التحدي غدًا بإذن الله.";
+  if(c.idx>=N)return"انتهى التحدي، ابدأ تحدّيًا جديدًا.";
+  if(c.now<c.T.ws)return"لم يبدأ وقت التسجيل بعد، يفتح الساعة "+fmtT(c.T.ws)+" (الربع الأخير من الليل).";
+  if(c.now>=c.T.sr)return"انتهى وقت تسجيل اليوم، فقد طلعت الشمس الساعة "+fmtT(c.T.sr)+".";
+  return""}
+function syncMe(c){
+  var me=st.members[0];
+  me.name=st.profile?st.profile.first:"أنا";
+  me.count=st.days.filter(Boolean).length;
+  me.last=(c.idx>=0&&c.idx<N&&st.days[c.idx])?c.key:""}
+function streak(c){
+  var i;
+  if(c.idx>=N)i=N-1;
+  else if(c.idx<0)return 0;
+  else if(st.days[c.idx])i=c.idx;
+  else if(c.now<c.T.sr)i=c.idx-1;
+  else return 0;
+  var n=0;for(;i>=0&&st.days[i];i--)n++;return n}
+function summaryText(c){
+  var tot=0;st.members.forEach(function(m){tot+=m.count});
+  var p=Math.round(tot*100/(st.members.length*N)),t=st.members.filter(function(m){return m.last===c.key}).length;
+  var L=["🌅 تحدي صلاة الفجر – 30 يومًا","إنجاز المجموعة: "+p+"%","صلّى اليوم: "+t+" من "+st.members.length,""];
+  st.members.forEach(function(m){L.push((m.last===c.key?"✅ ":"⬜ ")+m.name+": "+m.count+"/"+N)});
+  L.push("","«اللهم بارك لأمتي في بكورها» ✦");return L.join("\n")}
+
+var toastT=0;
+function flash(m,bad){
+  var b=$("toastMsg");
+  b.textContent=m;
+  b.className="rounded-2xl px-4 py-3 text-sm font-semibold border shadow-lg "+(bad?"bg-rose-50 border-rose-300 text-rose-800":"bg-emerald-50 border-emerald-300 text-emerald-800");
+  $("toast").classList.remove("hidden");
+  clearTimeout(toastT);toastT=setTimeout(function(){$("toast").classList.add("hidden")},3200)}
+
+/* ---------- النوافذ ---------- */
+var stack=[];
+function openM(id){var e=$(id);e.classList.remove("hidden");if(stack.indexOf(id)<0)stack.push(id);document.documentElement.style.overflow="hidden"}
+function closeM(id){$(id).classList.add("hidden");stack=stack.filter(function(x){return x!==id});if(!stack.length)document.documentElement.style.overflow=""}
+var pendingReward=false;
+function cardHtml(m,n){
+  var ay=m.k==="آية",txt=ay?"﴿ "+esc(m.t)+" ﴾":"«"+esc(m.t)+"»";
+  return '<div class="relative z-[1] text-center space-y-4">'+
+   '<p class="text-amber-300 text-sm tracking-[.3em]">✦ ✦ ✦</p>'+
+   '<span class="inline-block px-3 py-1 rounded-full text-xs font-bold '+(ay?'bg-amber-300/20 text-amber-200 border border-amber-300/40':'bg-sky-300/15 text-sky-200 border border-sky-300/30')+'">'+(ay?'آية اليوم':'حديث اليوم')+'</span>'+
+   '<p class="'+(ay?'quran':'font-display')+' text-2xl sm:text-3xl leading-[2.1] text-amber-50">'+txt+'</p>'+
+   '<p class="text-xs sm:text-sm text-indigo-200 font-semibold">'+esc(m.s)+'</p>'+
+   (n?'<p class="text-[11px] text-indigo-300/80">الفجر رقم '+n+' من '+N+'</p>':'')+
+   '</div>'}
+function showMsgModal(n){
+  var m=M[(n-1)%M.length],nm=st.profile?st.profile.first:"";
+  $("mmTitle").textContent="تقبّل الله منك"+(nm?" يا "+nm:"");
+  $("mmCard").innerHTML=cardHtml(m,n);
+  openM("msgModal");$("mmClose").focus()}
+function showReward(){
+  var nm=st.profile?st.profile.first:"";
+  $("rwTitle").textContent="مبارك"+(nm?" يا "+nm:"")+"!";
+  $("rwSub").textContent="أتممت الثلاثين يومًا، وهذه ختمتك رقم "+st.khatm+" في التحدي.";
+  openM("rewardModal");$("rwRead").focus()}
+function openYasin(){
+  var b=$("yasBody");
+  if(!b.dataset.ready){
+    var h="";for(var i=0;i<YAS.length;i++)h+=esc(YAS[i])+' <span class="ayah-no">﴿'+arNum(i+1)+'﴾</span> ';
+    b.innerHTML=h;b.dataset.ready="1"}
+  openM("yasModal");$("yasModal").scrollTop=0}
+
+/* ---------- نموذج البيانات ---------- */
+var onbMode="first";
+function fillCountries(){
+  var s=$("fCountry"),h="",g="";
+  C.forEach(function(c){
+    if(c.g!==g){if(g)h+="</optgroup>";h+='<optgroup label="'+esc(c.g)+'">';g=c.g}
+    h+='<option value="'+c.id+'">'+esc(c.n)+' · '+esc(c.city)+'</option>'});
+  s.innerHTML=h+"</optgroup>"}
+function guessCountry(){
+  try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+    for(var i=0;i<C.length;i++)if(C[i].tz===tz)return C[i].id}catch(e){}
+  return"tn"}
+function updatePrev(){
+  var c=byId[$("fCountry").value]||cur,now=Date.now(),k=keyOf(now,c),T=timesFor(k,c);
+  $("fPrev").textContent="الساعة الآن في "+c.city+": "+fmtT(now,c)+" · أذان الفجر "+fmtT(T.fajr,c)+" · الشروق "+fmtT(T.sr,c)}
+function openOnb(mode){
+  onbMode=mode;fillCountries();
+  var p=st.profile;
+  if(p){$("fFirst").value=p.first;$("fLast").value=p.last;$("fEmail").value=p.email;$("fCountry").value=p.country}
+  else $("fCountry").value=guessCountry();
+  $("onbTitle").textContent=mode==="first"?"حيّاك الله":"تعديل بياناتي";
+  $("onbSub").textContent=mode==="first"?"أدخل بياناتك مرة واحدة لنبدأ التحدي باسمك وبتوقيت بلدك.":"يمكنك تغيير بياناتك أو دولتك في أي وقت.";
+  $("onbCancel").className=mode==="first"?"hidden":"px-4 py-3 rounded-2xl bg-white text-slate-700 border border-slate-200 font-bold text-sm";
+  $("fErr").classList.add("hidden");
+  updateStore();updatePrev();openM("onb");
+  setTimeout(function(){try{$("fFirst").focus()}catch(e){}},50)}
+function fail(m){var e=$("fErr");e.textContent=m;e.classList.remove("hidden")}
+$("fCountry").addEventListener("change",updatePrev);
+$("onbForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=$("fFirst").value.trim(),l=$("fLast").value.trim(),m=$("fEmail").value.trim(),c=$("fCountry").value;
+  if(f.length<2){fail("اكتب اسمك.");$("fFirst").focus();return}
+  if(l.length<2){fail("اكتب لقبك.");$("fLast").focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){fail("اكتب بريدًا إلكترونيًا صحيحًا، مثل name@gmail.com.");$("fEmail").focus();return}
+  if(!byId[c]){fail("اختر دولتك.");return}
+  var changed=!st.profile||st.profile.country!==c;
+  st.profile={first:f,last:l,email:m,country:c};
+  setCountry(c);
+  if(onbMode==="first"&&!st.days.some(Boolean))st.start="";
+  closeM("onb");render();dateText();clockTick();
+  if(onbMode==="first")flash("أهلًا بك يا "+f+"، بارك الله في يومك ✅");
+  else flash(changed?"تم تحديث بياناتك ودولتك ✅":"تم حفظ بياناتك ✅")});
+$("onbCancel").onclick=function(){closeM("onb")};
+$("editProfile").onclick=function(){openOnb("edit")};
+
+/* ---------- العرض ---------- */
+function updateStatus(c){
+  var el=$("status"),ti,sub="",cd="",cls;
+  var nextWs=function(){return timesFor(keyAdd(c.key,1)).ws};
+  if(c.ph==="open"){cls="bg-emerald-400/15 border-emerald-300/40 text-emerald-100";ti="التسجيل مفتوح الآن";sub="ينتهي عند الشروق الساعة "+fmtT(c.T.sr)+". سجّل صلاتك قبل ذلك.";cd=fmtC(c.T.sr-c.now)}
+  else if(c.ph==="wait"){cls="bg-amber-400/15 border-amber-300/40 text-amber-100";ti="التسجيل لم يبدأ بعد";sub="يفتح الساعة "+fmtT(c.T.ws)+" عند الربع الأخير من الليل.";cd=fmtC(c.T.ws-c.now)}
+  else if(c.ph==="done"){cls="bg-amber-400/20 border-amber-300/50 text-amber-100";ti="تقبّل الله، سُجّلت صلاة اليوم";var nw=nextWs();sub="لا يُسجَّل أكثر من فجر في اليوم. يفتح تسجيل الغد الساعة "+fmtT(nw)+".";cd=fmtC(nw-c.now)}
+  else if(c.ph==="closed"){cls="bg-rose-400/15 border-rose-300/40 text-rose-100";ti="انتهى وقت تسجيل اليوم";var nw2=nextWs();sub="طلعت الشمس الساعة "+fmtT(c.T.sr)+". يفتح تسجيل الغد الساعة "+fmtT(nw2)+".";cd=fmtC(nw2-c.now)}
+  else if(c.ph==="pre"){cls="bg-white/10 border-white/20 text-indigo-100";ti=st.profile?"يبدأ التحدي غدًا بإذن الله":"أكمل بياناتك لتبدأ التحدي";sub=st.profile?"اليوم الأول: فجر الغد، ويفتح التسجيل الساعة "+fmtT(nextWs())+".":"اكتب اسمك ودولتك لتظهر لك الأوقات الصحيحة."}
+  else{cls="bg-amber-400/20 border-amber-300/50 text-amber-100";ti="اكتمل التحدي";sub="يمكنك بدء تحدٍّ جديد من الزر أعلى الصفحة."}
+  el.className="mt-3 rounded-xl border px-4 py-3 "+cls;
+  $("stTitle").textContent=ti;$("stSub").textContent=sub;$("stCount").textContent=cd;
+  var on="rounded-xl border px-2 py-2.5 text-center border-amber-300 bg-amber-400/15",off="rounded-xl border px-2 py-2.5 text-center border-white/15 bg-white/5";
+  $("chipWs").className=c.ph==="wait"?on:off;
+  $("chipSr").className=c.ph==="open"?on:off;
+  $("chipFajr").className=(c.ph==="open"&&c.now>=c.T.fajr)?on:off}
+
+function renderGreeting(){
+  var g=$("greetRow");
+  if(!st.profile){g.className="relative z-10 hidden flex-wrap items-center gap-x-3 gap-y-1.5 mb-5 text-sm";return}
+  g.className="relative z-10 flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-5 text-sm";
+  $("greetTxt").textContent="السلام عليكم يا "+st.profile.first+" "+st.profile.last;
+  $("greetSub").textContent=cur.n+" · "+cur.city;
+  $("clockLbl").textContent="الساعة الآن · "+cur.n+" ("+cur.city+")";
+  $("cityLbl").textContent=cur.city;
+  $("footNote").textContent="الأوقات محسوبة لمدينة "+cur.city+" حسب توقيت "+cur.n+". شاركوا الملخص في المجموعة."}
+function renderMsgCard(my){
+  var e=$("msgCard");
+  if(my>0){e.innerHTML=cardHtml(M[(my-1)%M.length],my)}
+  else e.innerHTML='<div class="relative z-[1] text-center space-y-3 py-3"><p class="text-amber-300 text-sm tracking-[.3em]">✦ ✦ ✦</p><p class="font-display text-2xl text-amber-50">رسالتك الإيمانية</p><p class="text-sm text-indigo-200 leading-relaxed">تظهر هنا آية أو حديث بعد كل صلاة فجر تسجّلها.</p></div>'}
+function renderReward(my){
+  var e=$("rewardCard"),pc=Math.round(my*100/N),h="";
+  h+='<div class="flex items-start justify-between gap-3"><div><p class="text-xs font-bold text-amber-700">جائزة الختمة</p><h3 class="font-display text-2xl font-bold text-dawn-indigo mt-0.5">سورة يس</h3></div>';
+  h+='<div class="text-center shrink-0"><p class="text-2xl font-extrabold text-amber-600 tnum">'+st.khatm+'</p><p class="text-[11px] text-slate-500">ختمات</p></div></div>';
+  h+='<p class="text-sm text-slate-600 mt-2 leading-relaxed">عند إتمام الثلاثين يومًا تنال سورة يس لتقرأها بعد صلاة الفجر لبركة اليوم.</p>';
+  h+='<div class="mt-3 h-2 rounded-full bg-white border border-amber-200 overflow-hidden"><div class="h-full bg-gradient-to-l from-amber-300 to-amber-500" style="width:'+pc+'%"></div></div>';
+  h+='<p class="text-[11px] text-slate-500 mt-1.5 tnum">'+my+' من '+N+' يومًا</p>';
+  if(st.khatm>0)h+='<button id="readYas" type="button" class="mt-3 px-5 py-2.5 rounded-2xl bg-dawn-indigo text-amber-100 font-bold text-sm">اقرأ سورة يس</button>';
+  else h+='<p class="mt-3 text-xs font-semibold text-slate-500">🔒 تُفتح عند إتمام التحدي</p>';
+  e.innerHTML=h;
+  var rb=$("readYas");if(rb)rb.onclick=openYasin}
+
+var lastPhase="";
+function render(){
+  var c=ctx();syncMe(c);
+  var g="",i,my=st.days.filter(Boolean).length;
+  for(i=0;i<N;i++){
+    var on=!!st.days[i],cls,ic,lbl;
+    if(on){cls="done bg-gradient-to-br from-amber-300 to-amber-500 text-dawn-deep border-amber-400";ic="★";lbl="مكتمل"}
+    else if(i===c.idx&&c.ph==="open"){cls="bg-white text-dawn-indigo border-amber-500 ring-2 ring-amber-400 ring-offset-2 ring-offset-white";ic="☆";lbl="اليوم، التسجيل مفتوح"}
+    else if(i===c.idx&&c.ph==="wait"){cls="bg-dawn-sand text-dawn-indigo border-stone-200 ring-2 ring-indigo-300 ring-offset-2 ring-offset-white";ic="☆";lbl="اليوم، التسجيل لم يبدأ"}
+    else if(i<c.idx||(i===c.idx&&c.ph==="closed")){cls="bg-stone-100 text-stone-400 border-stone-200";ic="✕";lbl="فائت"}
+    else{cls="bg-dawn-sand text-slate-500 border-stone-200";ic="☆";lbl="قادم"}
+    g+='<button type="button" data-d="'+i+'" aria-label="اليوم '+(i+1)+': '+lbl+'" class="'+cls+' aspect-square rounded-2xl border flex flex-col items-center justify-center font-extrabold transition active:scale-95"><span class="text-lg leading-none">'+ic+'</span><span class="text-xs mt-0.5">'+(i+1)+'</span></button>'}
+  $("grid").innerHTML=g;
+  $("myDays").textContent=my;$("streak").textContent=streak(c);
+  for(var q=0;q<Q.length;q++){if(my>=Q[q][0]&&my<=Q[q][1])$("quote").textContent=Q[q][2]}
+  var tot=0,t=0;st.members.forEach(function(m){tot+=m.count;if(m.last===c.key)t++});
+  var p=Math.round(tot*100/(st.members.length*N));
+  $("pct").textContent=p+"%";$("bar").style.width=p+"%";$("todayN").textContent=t;$("totalN").textContent=st.members.length;
+  var h="";st.members.forEach(function(m){
+    var td=m.last===c.key;
+    h+='<li class="flex items-center gap-3 bg-white border border-amber-200/80 rounded-2xl p-3">'+
+    '<button type="button" data-t="'+m.id+'" aria-label="تسجيل فجر اليوم" class="w-10 h-10 shrink-0 rounded-xl border text-lg '+(td?'bg-amber-400 border-amber-500 text-dawn-deep':'bg-dawn-sand border-stone-200 text-slate-400')+'">'+(td?'✓':'○')+'</button>'+
+    '<div class="flex-1 min-w-0"><p class="font-bold text-sm truncate">'+esc(m.name)+'</p>'+
+    '<div class="h-1.5 mt-1.5 rounded-full bg-dawn-sand overflow-hidden"><div class="h-full bg-amber-400" style="width:'+Math.round(m.count*100/N)+'%"></div></div>'+
+    '<p class="text-[11px] text-slate-500 mt-1">'+m.count+' / '+N+' يومًا</p></div>'+
+    (m.id==="me"?'':'<button type="button" data-x="'+m.id+'" class="text-slate-400 hover:text-red-500 px-1" aria-label="حذف">✕</button>')+'</li>'});
+  $("members").innerHTML=h;$("summary").textContent=summaryText(c);
+  renderGreeting();renderMsgCard(my);renderReward(my);
+  lastPhase=c.ph+"|"+c.key;
+  updateStatus(c);save()}
+
+function register(id){
+  var c=ctx(),m=null;
+  st.members.forEach(function(x){if(x.id===id)m=x});
+  if(!m)return;
+  if(m.last===c.key||(id==="me"&&c.reg)){flash("سُجّلت صلاة اليوم من قبل، ولا يُسجَّل أكثر من فجر واحد في اليوم.",true);return}
+  var b=blockMsg(c);if(b){flash(b,true);return}
+  if(id==="me"){
+    st.days[c.idx]=true;
+    var all=st.days.every(Boolean);
+    if(all&&!st.rewarded){st.rewarded=true;st.khatm++;pendingReward=true}
+    render();showMsgModal(st.days.filter(Boolean).length)}
+  else{m.last=c.key;m.count=Math.min(N,m.count+1);render();flash("تقبّل الله، سُجّل فجر "+m.name+" ✅")}}
+
+function clockTick(){
+  var now=Date.now(),o=parts(now);
+  $("clock").textContent=o.hour+":"+o.minute+":"+o.second;
+  var c=ctx();
+  if(c.ph+"|"+c.key!==lastPhase){render()}else{updateStatus(c)}
+  $("tWs").textContent=fmtT(c.T.ws);$("tFajr").textContent=fmtT(c.T.fajr);$("tSr").textContent=fmtT(c.T.sr);
+  if(stack.indexOf("onb")>=0)updatePrev()}
+function dateText(){
+  var t;
+  try{t=new Date().toLocaleDateString("ar-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:cur.tz})}catch(e){t=keyOf(Date.now())}
+  var c=ctx(),dn=(c.idx>=0&&c.idx<N)?" · اليوم "+(c.idx+1)+" من "+N:"";
+  $("dateTxt").textContent=t+dn}
+
+function copy(){var t=summaryText(ctx());
+  function ok(){flash("تم نسخ ملخص المجموعة، الصقه في مجموعتك ✅")}
+  function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){flash("تعذّر النسخ، حدّد النص يدويًا",true)}document.body.removeChild(a)}
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+
+$("grid").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=+b.dataset.d,c=ctx();
+  if(d<c.idx){flash("انتهى وقت هذا اليوم، ولا يمكن تسجيله بعد الآن.",true);return}
+  if(d>c.idx){flash("هذا اليوم لم يحن بعد، يُسجَّل فجر اليوم فقط.",true);return}
+  register("me")});
+$("members").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.t){register(b.dataset.t)}
+  else if(b.dataset.x&&b.dataset.x!=="me"){st.members=st.members.filter(function(m){return m.id!==b.dataset.x});render()}});
+$("addForm").addEventListener("submit",function(e){e.preventDefault();var v=$("newName").value.trim();if(!v)return;st.members.push({id:"m"+Date.now(),name:v,last:"",count:0});$("newName").value="";render()});
+$("copyBtn").onclick=copy;$("miniCopy").onclick=copy;
+$("resetBtn").onclick=function(){$("confirmBox").classList.remove("hidden")};
+$("noReset").onclick=function(){$("confirmBox").classList.add("hidden")};
+$("yesReset").onclick=function(){st.days=Array(N).fill(false);st.start="";st.rewarded=false;st.members.forEach(function(m){m.last="";m.count=0});$("confirmBox").classList.add("hidden");render();dateText()};
+
+$("mmClose").onclick=function(){closeM("msgModal");if(pendingReward){pendingReward=false;showReward()}};
+$("rwLater").onclick=function(){closeM("rewardModal")};
+$("rwRead").onclick=function(){closeM("rewardModal");openYasin()};
+$("yasClose").onclick=function(){closeM("yasModal")};
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape"||!stack.length)return;
+  var top=stack[stack.length-1];
+  if(top==="onb"&&onbMode==="first")return;
+  if(top==="msgModal"){$("mmClose").click();return}
+  closeM(top)});
+
+/* ---------- حساب المستخدم والحفظ في حسابه ---------- */
+function adopt(r){
+  st={profile:r.profile||null,start:r.start||"",days:r.days,members:r.members,khatm:r.khatm,rewarded:r.rewarded,updated:r.updated||0};
+  fixState();
+  setCountry(st.profile?st.profile.country:"tn");
+  lastJson=jsonOf()}
+function initRemote(){
+  if(!(window.claude&&window.claude.use))return;
+  Promise.all([window.claude.use("user"),window.claude.use("db")]).then(function(r){
+    var u=r[0],d=r[1];if(!u||!d)return;
+    return u.id().then(function(uid){
+      if(!uid)return;
+      ref=d.doc("data/users/"+uid+"/state");
+      return ref.get().then(function(snap){
+        dbReady=true;
+        if(snap.exists){
+          var rd=snap.data();
+          if(rd&&(rd.updated||0)>(st.updated||0)){
+            adopt(rd);
+            if(st.profile&&stack.indexOf("onb")>=0&&onbMode==="first")closeM("onb");
+            render();dateText();clockTick()}
+          else{lastJson="";save()}}
+        else{lastJson="";save()}
+        updateStore();
+        return u.me().then(function(me){
+          if(st.profile||stack.indexOf("onb")<0)return;
+          if(!$("fFirst").value&&!$("fLast").value&&me&&me.name){
+            var w=me.name.trim().split(/\s+/);
+            $("fFirst").value=w[0]||"";$("fLast").value=w.slice(1).join(" ")}
+          if(!$("fEmail").value&&me&&me.email)$("fEmail").value=me.email})})})
+  }).catch(function(){})}
+
+fillCountries();
+render();dateText();clockTick();
+if(!st.profile)openOnb("first");
+setInterval(clockTick,1000);
+setInterval(dateText,60000);
+initRemote();
+})();
+</script>
+
+</body></html>
