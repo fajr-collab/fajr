@@ -133,6 +133,8 @@ body{background:#FDFBF7;color:#1E2952;font-family:'Cairo',Tahoma,sans-serif;over
       </div>
     </div>
     <div id="grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2.5 sm:gap-3 p-1"></div>
+    <div id="exWrap" class="text-center mt-3 hidden"><button id="exBtn" type="button" class="text-xs font-bold text-indigo-700 underline underline-offset-4">🌙 يوم عذر شرعي (للأخوات)</button>
+      <p class="text-[11px] text-slate-500 mt-1">لا يقطع سلسلتك، ولا يعرف الأعضاء سببه ولا يظهر لهم أنك صلّيت.</p></div>
 
     <div id="msgCard" class="verse-card rounded-3xl text-amber-50 px-6 py-7 sm:px-9 sm:py-8"></div>
 
@@ -191,8 +193,14 @@ body{background:#FDFBF7;color:#1E2952;font-family:'Cairo',Tahoma,sans-serif;over
         <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">الدخول بحساب Google غير متاح داخل هذه الصفحة، لذلك اكتب بريدك يدويًا.</p>
       </div>
       <div>
+        <label for="fGender" class="block text-xs font-bold mb-1">أنا</label>
+        <select id="fGender" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-amber-200/90 focus:border-amber-500 outline-none text-sm"><option value="">اختر</option><option value="m">أخ</option><option value="f">أخت</option></select>
+      </div>
+      <div>
         <label for="fCountry" class="block text-xs font-bold mb-1">الدولة</label>
         <select id="fCountry" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-amber-200/90 focus:border-amber-500 outline-none text-sm"></select>
+        <label for="fCity" class="block text-xs font-bold mb-1 mt-2.5">المدينة</label>
+        <select id="fCity" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-amber-200/90 focus:border-amber-500 outline-none text-sm"></select>
         <p id="fPrev" class="text-xs text-slate-600 mt-1.5 leading-relaxed tnum"></p>
       </div>
       <p id="fErr" class="hidden text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
@@ -280,6 +288,10 @@ var C=[
 {id:"om",n:"عُمان",city:"مسقط",lat:23.588,lng:58.3829,tz:"Asia/Muscat",a:18,g:"الخليج واليمن"},
 {id:"ye",n:"اليمن",city:"صنعاء",lat:15.3694,lng:44.191,tz:"Asia/Aden",a:18,g:"الخليج واليمن"}];
 var byId={};C.forEach(function(c){byId[c.id]=c});
+var CT={"tn":"صفاقس|34.74|10.76;سوسة|35.83|10.64;القيروان|35.68|10.10;بنزرت|37.27|9.87;قابس|33.88|10.10;قفصة|34.43|8.78;تطاوين|32.93|10.45;توزر|33.92|8.13;الكاف|36.18|8.71;جندوبة|36.50|8.78;مدنين|33.35|10.50;نابل|36.45|10.74;المنستير|35.78|10.83;المهدية|35.50|11.06;القصرين|35.17|8.83;سيدي بوزيد|35.04|9.49;باجة|36.73|9.18;زغوان|36.40|10.14;سليانة|36.08|9.37;قبلي|33.70|8.97","dz":"وهران|35.70|-0.63;قسنطينة|36.37|6.61;عنابة|36.90|7.77;سطيف|36.19|5.41;تلمسان|34.88|-1.32;باتنة|35.56|6.17;بجاية|36.75|5.08;بسكرة|34.85|5.73;غرداية|32.49|3.67;ورقلة|31.95|5.32;الأغواط|33.80|2.88;بشار|31.62|-2.22;أدرار|27.87|-0.29;تمنراست|22.79|5.53","ma":"الدار البيضاء|33.57|-7.59;مراكش|31.63|-8.01;فاس|34.03|-5.00;طنجة|35.76|-5.80;أكادير|30.43|-9.60;مكناس|33.89|-5.55;وجدة|34.68|-1.91;تطوان|35.57|-5.37;العيون|27.15|-13.20;الداخلة|23.68|-15.96","ly":"بنغازي|32.12|20.07;مصراتة|32.38|15.09;سبها|27.04|14.43;طبرق|32.08|23.96;البيضاء|32.76|21.76;سرت|31.21|16.59","mr":"نواذيبو|20.93|-17.04;كيفه|16.62|-11.40;روصو|16.51|-15.81;أطار|20.52|-13.05;النعمة|16.62|-7.26","eg":"الإسكندرية|31.20|29.92;الجيزة|30.01|31.21;بورسعيد|31.27|32.30;السويس|29.97|32.55;الأقصر|25.70|32.64;أسوان|24.09|32.90;أسيوط|27.18|31.18;المنصورة|31.04|31.38;طنطا|30.79|31.00;الإسماعيلية|30.60|32.27;شرم الشيخ|27.91|34.33;مرسى مطروح|31.35|27.24","sd":"أم درمان|15.64|32.48;بورتسودان|19.62|37.22;كسلا|15.45|36.40;الأبيض|13.18|30.22;نيالا|12.05|24.88;القضارف|14.03|35.38;الفاشر|13.63|25.35;دنقلا|19.17|30.48;عطبرة|17.70|33.99","so":"هرجيسا|9.56|44.06;كيسمايو|-0.36|42.55;بوصاصو|11.28|49.18;بيدوا|3.12|43.65;جروي|8.40|48.48","dj":"علي صبيح|11.16|42.72;تاجورة|11.79|42.88","km":"فومبوني|-12.29|43.74","ps":"غزة|31.50|34.47;رام الله|31.90|35.20;الخليل|31.53|35.10;نابلس|32.22|35.26;جنين|32.46|35.30;بيت لحم|31.70|35.20","jo":"إربد|32.56|35.85;الزرقاء|32.07|36.09;العقبة|29.53|35.01;السلط|32.04|35.73;الكرك|31.18|35.70;معان|30.19|35.73;المفرق|32.34|36.21","lb":"طرابلس|34.44|35.83;صيدا|33.56|35.37;صور|33.27|35.20;زحلة|33.85|35.90;بعلبك|34.01|36.21","sy":"حلب|36.20|37.16;حمص|34.73|36.72;حماة|35.13|36.75;اللاذقية|35.52|35.79;طرطوس|34.89|35.89;دير الزور|35.34|40.14;الحسكة|36.50|40.75;درعا|32.62|36.10;إدلب|35.93|36.63;الرقة|35.95|39.01","iq":"البصرة|30.51|47.78;الموصل|36.34|43.13;أربيل|36.19|44.01;النجف|32.00|44.34;كربلاء|32.62|44.02;السليمانية|35.56|45.43;كركوك|35.47|44.39;الرمادي|33.42|43.30;الناصرية|31.04|46.26","sa":"مكة المكرمة|21.39|39.86;المدينة المنورة|24.47|39.61;جدة|21.54|39.17;الدمام|26.43|50.10;الخبر|26.28|50.21;الأحساء|25.38|49.59;الطائف|21.27|40.42;تبوك|28.38|36.57;أبها|18.22|42.50;بريدة|26.33|43.98;حائل|27.52|41.70;جازان|16.89|42.55;نجران|17.49|44.13;سكاكا|29.97|40.21;عرعر|30.98|41.02","ae":"دبي|25.20|55.27;الشارقة|25.35|55.42;عجمان|25.41|55.44;العين|24.21|55.76;رأس الخيمة|25.79|55.94;الفجيرة|25.13|56.33","qa":"الريان|25.29|51.42;الوكرة|25.17|51.60;الخور|25.68|51.50","kw":"حولي|29.33|48.03;الجهراء|29.34|47.66;الأحمدي|29.08|48.08","bh":"المحرق|26.26|50.61;الرفاع|26.13|50.56","om":"صلالة|17.02|54.09;صحار|24.34|56.73;نزوى|22.93|57.53;صور|22.57|59.53;البريمي|24.25|55.79;الدقم|19.67|57.70;خصب|26.18|56.25","ye":"عدن|12.78|45.04;تعز|13.58|44.02;الحديدة|14.80|42.95;إب|13.97|44.18;المكلا|14.54|49.12;مأرب|15.46|45.33;سيئون|15.94|48.79;ذمار|14.54|44.40"};
+Object.keys(CT).forEach(function(id){byId[id].cities=CT[id].split(";").map(function(x){var q=x.split("|");return{n:q[0],lat:+q[1],lng:+q[2]}})});
+function cityList(id){var c=byId[id]||byId.tn;return[{n:c.city,lat:c.lat,lng:c.lng}].concat(c.cities||[])}
+function withCity(id,name){var c=byId[id]||byId.tn,l=cityList(c.id);for(var i=0;i<l.length;i++)if(l[i].n===name){var o={};for(var k in c)o[k]=c[k];o.city=l[i].n;o.lat=l[i].lat;o.lng=l[i].lng;return o}return c}
 var cur=byId.tn,SUN_ANGLE=0.833,fmts={};
 function rad(x){return x*Math.PI/180}
 function deg(x){return x*180/Math.PI}
@@ -370,8 +382,8 @@ function fixState(){
   if(!st.profile||!byId[st.profile.country])st.profile=null;
   st.updated=st.updated||0}
 var loc=loadLocal();if(loc)st=loc;fixState();
-function setCountry(id){cur=byId[id]||byId.tn;tcKey="";tcV=null}
-if(st.profile)setCountry(st.profile.country);
+function setCountry(id,city){cur=withCity(id,city);tcKey="";tcV=null}
+if(st.profile)setCountry(st.profile.country,st.profile.city);
 
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -413,7 +425,7 @@ function syncMe(c){
   var me=st.members[0];
   me.name=st.profile?st.profile.first:"أنا";
   me.count=st.days.filter(Boolean).length;
-  me.last=(c.idx>=0&&c.idx<N&&st.days[c.idx])?c.key:""}
+  me.last=(c.idx>=0&&c.idx<N&&st.days[c.idx]===true)?c.key:""}
 function streak(c){
   var i;
   if(c.idx>=N)i=N-1;
@@ -474,20 +486,24 @@ function fillCountries(){
   var s=$("fCountry"),h="",g="";
   C.forEach(function(c){
     if(c.g!==g){if(g)h+="</optgroup>";h+='<optgroup label="'+esc(c.g)+'">';g=c.g}
-    h+='<option value="'+c.id+'">'+esc(c.n)+' · '+esc(c.city)+'</option>'});
+    h+='<option value="'+c.id+'">'+esc(c.n)+'</option>'});
   s.innerHTML=h+"</optgroup>"}
+function fillCities(sel){
+  var l=cityList($("fCountry").value),h="";
+  l.forEach(function(x){h+='<option value="'+esc(x.n)+'">'+esc(x.n)+'</option>'});
+  $("fCity").innerHTML=h;if(sel)$("fCity").value=sel;if(!$("fCity").value)$("fCity").selectedIndex=0}
 function guessCountry(){
   try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
     for(var i=0;i<C.length;i++)if(C[i].tz===tz)return C[i].id}catch(e){}
   return"tn"}
 function updatePrev(){
-  var c=byId[$("fCountry").value]||cur,now=Date.now(),k=keyOf(now,c),T=timesFor(k,c);
+  var c=withCity($("fCountry").value,$("fCity").value),now=Date.now(),k=keyOf(now,c),T=timesFor(k,c);
   $("fPrev").textContent="الساعة الآن في "+c.city+": "+fmtT(now,c)+" · أذان الفجر "+fmtT(T.fajr,c)+" · الشروق "+fmtT(T.sr,c)}
 function openOnb(mode){
   onbMode=mode;fillCountries();
   var p=st.profile;
-  if(p){$("fFirst").value=p.first;$("fLast").value=p.last;$("fEmail").value=p.email;$("fCountry").value=p.country}
-  else $("fCountry").value=guessCountry();
+  if(p){$("fFirst").value=p.first;$("fLast").value=p.last;$("fEmail").value=p.email;$("fCountry").value=p.country;fillCities(p.city);$("fGender").value=p.gender||""}
+  else{$("fCountry").value=guessCountry();fillCities();$("fGender").value=""}
   $("onbTitle").textContent=mode==="first"?"حيّاك الله":"تعديل بياناتي";
   $("onbSub").textContent=mode==="first"?"أدخل بياناتك مرة واحدة لنبدأ التحدي باسمك وبتوقيت بلدك.":"يمكنك تغيير بياناتك أو دولتك في أي وقت.";
   $("onbCancel").className=mode==="first"?"hidden":"px-4 py-3 rounded-2xl bg-white text-slate-700 border border-slate-200 font-bold text-sm";
@@ -495,17 +511,20 @@ function openOnb(mode){
   updateStore();updatePrev();openM("onb");
   setTimeout(function(){try{$("fFirst").focus()}catch(e){}},50)}
 function fail(m){var e=$("fErr");e.textContent=m;e.classList.remove("hidden")}
-$("fCountry").addEventListener("change",updatePrev);
+$("fCountry").addEventListener("change",function(){fillCities();updatePrev()});
+$("fCity").addEventListener("change",updatePrev);
 $("onbForm").addEventListener("submit",function(e){
   e.preventDefault();
   var f=$("fFirst").value.trim(),l=$("fLast").value.trim(),m=$("fEmail").value.trim(),c=$("fCountry").value;
   if(f.length<2){fail("اكتب اسمك.");$("fFirst").focus();return}
   if(l.length<2){fail("اكتب لقبك.");$("fLast").focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){fail("اكتب بريدًا إلكترونيًا صحيحًا، مثل name@gmail.com.");$("fEmail").focus();return}
+  var gd=$("fGender").value;
+  if(gd!=="m"&&gd!=="f"){fail("اختر: أخ أو أخت.");$("fGender").focus();return}
   if(!byId[c]){fail("اختر دولتك.");return}
-  var changed=!st.profile||st.profile.country!==c;
-  st.profile={first:f,last:l,email:m,country:c};
-  setCountry(c);
+  var ct=$("fCity").value,changed=!st.profile||st.profile.country!==c||st.profile.city!==ct;
+  st.profile={first:f,last:l,email:m,country:c,city:ct,gender:gd};
+  setCountry(c,ct);
   if(onbMode==="first"&&!st.days.some(Boolean))st.start="";
   closeM("onb");render();dateText();clockTick();
   if(onbMode==="first")flash("أهلًا بك يا "+f+"، بارك الله في يومك ✅");
@@ -519,7 +538,7 @@ function updateStatus(c){
   var nextWs=function(){return timesFor(keyAdd(c.key,1)).ws};
   if(c.ph==="open"){cls="bg-emerald-400/15 border-emerald-300/40 text-emerald-100";ti="التسجيل مفتوح الآن";sub="ينتهي عند الشروق الساعة "+fmtT(c.T.sr)+". سجّل صلاتك قبل ذلك.";cd=fmtC(c.T.sr-c.now)}
   else if(c.ph==="wait"){cls="bg-amber-400/15 border-amber-300/40 text-amber-100";ti="التسجيل لم يبدأ بعد";sub="يفتح الساعة "+fmtT(c.T.ws)+" عند الربع الأخير من الليل.";cd=fmtC(c.T.ws-c.now)}
-  else if(c.ph==="done"){cls="bg-amber-400/20 border-amber-300/50 text-amber-100";ti="تقبّل الله، سُجّلت صلاة اليوم";var nw=nextWs();sub="لا يُسجَّل أكثر من فجر في اليوم. يفتح تسجيل الغد الساعة "+fmtT(nw)+".";cd=fmtC(nw-c.now)}
+  else if(c.ph==="done"){cls="bg-amber-400/20 border-amber-300/50 text-amber-100";ti=st.days[c.idx]===2?"يوم عذر، تقبّل الله منك":"تقبّل الله، سُجّلت صلاة اليوم";var nw=nextWs();sub="لا يُسجَّل أكثر من فجر في اليوم. يفتح تسجيل الغد الساعة "+fmtT(nw)+".";cd=fmtC(nw-c.now)}
   else if(c.ph==="closed"){cls="bg-rose-400/15 border-rose-300/40 text-rose-100";ti="انتهى وقت تسجيل اليوم";var nw2=nextWs();sub="طلعت الشمس الساعة "+fmtT(c.T.sr)+". يفتح تسجيل الغد الساعة "+fmtT(nw2)+".";cd=fmtC(nw2-c.now)}
   else if(c.ph==="pre"){cls="bg-white/10 border-white/20 text-indigo-100";ti=st.profile?"يبدأ التحدي غدًا بإذن الله":"أكمل بياناتك لتبدأ التحدي";sub=st.profile?"اليوم الأول: فجر الغد، ويفتح التسجيل الساعة "+fmtT(nextWs())+".":"اكتب اسمك ودولتك لتظهر لك الأوقات الصحيحة."}
   else{cls="bg-amber-400/20 border-amber-300/50 text-amber-100";ti="اكتمل التحدي";sub="يمكنك بدء تحدٍّ جديد من الزر أعلى الصفحة."}
@@ -558,10 +577,12 @@ function renderReward(my){
 var lastPhase="";
 function render(){
   var c=ctx();syncMe(c);
+  $("exWrap").classList.toggle("hidden",!(st.profile&&st.profile.gender==="f"));
   var g="",i,my=st.days.filter(Boolean).length;
   for(i=0;i<N;i++){
     var on=!!st.days[i],cls,ic,lbl;
-    if(on){cls="done bg-gradient-to-br from-amber-300 to-amber-500 text-dawn-deep border-amber-400";ic="★";lbl="مكتمل"}
+    if(st.days[i]===2){cls="bg-indigo-100 text-indigo-700 border-indigo-300";ic="🌙";lbl="يوم عذر"}
+    else if(on){cls="done bg-gradient-to-br from-amber-300 to-amber-500 text-dawn-deep border-amber-400";ic="★";lbl="مكتمل"}
     else if(i===c.idx&&c.ph==="open"){cls="bg-white text-dawn-indigo border-amber-500 ring-2 ring-amber-400 ring-offset-2 ring-offset-white";ic="☆";lbl="اليوم، التسجيل مفتوح"}
     else if(i===c.idx&&c.ph==="wait"){cls="bg-dawn-sand text-dawn-indigo border-stone-200 ring-2 ring-indigo-300 ring-offset-2 ring-offset-white";ic="☆";lbl="اليوم، التسجيل لم يبدأ"}
     else if(i<c.idx||(i===c.idx&&c.ph==="closed")){cls="bg-stone-100 text-stone-400 border-stone-200";ic="✕";lbl="فائت"}
@@ -618,9 +639,18 @@ function copy(){var t=summaryText(ctx());
   try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
 
 $("grid").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=+b.dataset.d,c=ctx();
+  if(d===c.idx&&st.days[d]===2){st.days[d]=false;render();flash("أُلغي يوم العذر.");return}
   if(d<c.idx){flash("انتهى وقت هذا اليوم، ولا يمكن تسجيله بعد الآن.",true);return}
   if(d>c.idx){flash("هذا اليوم لم يحن بعد، يُسجَّل فجر اليوم فقط.",true);return}
   register("me")});
+$("exBtn").onclick=function(){
+  var c=ctx();
+  if(!st.profile){flash("أكمل بياناتك أولًا.",true);return}
+  if(c.idx<0||c.idx>=N){flash("التحدي لم يبدأ بعد أو انتهى.",true);return}
+  if(c.reg){flash(st.days[c.idx]===2?"اليوم مسجّل كيوم عذر. اضغط على خانته في الجدول لإلغائه.":"سُجّلت صلاة اليوم من قبل.",true);return}
+  st.days[c.idx]=2;
+  if(st.days.every(Boolean)&&!st.rewarded){st.rewarded=true;st.khatm++;pendingReward=true}
+  render();flash("تقبّل الله منك، سُجّل اليوم كيوم عذر ولا يقطع سلسلتك 🌙")};
 $("members").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   if(b.dataset.t){register(b.dataset.t)}
   else if(b.dataset.x&&b.dataset.x!=="me"){st.members=st.members.filter(function(m){return m.id!==b.dataset.x});render()}});
@@ -645,7 +675,7 @@ document.addEventListener("keydown",function(e){
 function adopt(r){
   st={profile:r.profile||null,start:r.start||"",days:r.days,members:r.members,khatm:r.khatm,rewarded:r.rewarded,updated:r.updated||0};
   fixState();
-  setCountry(st.profile?st.profile.country:"tn");
+  setCountry(st.profile?st.profile.country:"tn",st.profile?st.profile.city:"");
   lastJson=jsonOf()}
 function initRemote(){
   if(!(window.claude&&window.claude.use))return;
@@ -682,13 +712,13 @@ function cloudOthers(){return cloud.filter(function(r){return r.public_id!==cl.p
 function rpc(fn,args){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){return t?JSON.parse(t):null})}
 function cloudJoin(){
   if(!st.profile)return Promise.resolve();
-  var k=st.profile.first+"|"+st.profile.country+"|"+st.profile.email;
+  var k=st.profile.first+"|"+st.profile.country+"|"+(st.profile.city||"")+"|"+st.profile.email;
   if(cl.sent===k&&cl.pid)return Promise.resolve();
-  return rpc("join_group",{p_secret:cl.secret,p_first:st.profile.first,p_country:st.profile.country,p_email:st.profile.email}).then(function(pid){cl.pid=pid;cl.sent=k;cloudKeep()})}
+  return rpc("join_group",{p_secret:cl.secret,p_first:st.profile.first,p_country:st.profile.country,p_email:st.profile.email,p_city:st.profile.city||null}).then(function(pid){cl.pid=pid;cl.sent=k;cloudKeep()})}
 function cloudSync(){
   cloudJoin().then(function(){
     if(!cl.pid)return;
-    var c=ctx(),my=st.days.filter(Boolean).length,last=(c.idx>=0&&c.idx<N&&st.days[c.idx])?c.key:"",pj=my+"|"+last;
+    var c=ctx(),my=st.days.filter(Boolean).length,last=(c.idx>=0&&c.idx<N&&st.days[c.idx]===true)?c.key:"",pj=my+"|"+last;
     if(pj===lastProg)return;
     return rpc("save_progress",{p_secret:cl.secret,p_count:my,p_last:last}).then(function(){lastProg=pj})
   }).then(function(){return rpc("get_members",{})}).then(function(r){
