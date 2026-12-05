@@ -204,6 +204,7 @@ body{background:#FDFBF7;color:#1E2952;font-family:'Cairo',Tahoma,sans-serif;over
         <label for="fEmail" class="block text-xs font-bold mb-1">البريد الإلكتروني (Gmail)</label>
         <input id="fEmail" type="email" dir="ltr" inputmode="email" maxlength="80" autocomplete="email" placeholder="name@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-amber-200/90 focus:border-amber-500 outline-none text-sm text-left">
         <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">الدخول بحساب Google غير متاح داخل هذه الصفحة، لذلك اكتب بريدك يدويًا.</p>
+        <button type="button" id="onbRestore" class="mt-2 w-full px-3 py-2 rounded-2xl border border-amber-300 text-dawn-indigo font-bold text-xs bg-amber-50">لدي حساب من قبل: استرجاع حسابي بالبريد</button>
       </div>
       <div>
         <label for="fGender" class="block text-xs font-bold mb-1">أنا</label>
@@ -520,7 +521,7 @@ function openOnb(mode){
   $("onbTitle").textContent=mode==="first"?"حيّاك الله":"تعديل بياناتي";
   $("onbSub").textContent=mode==="first"?"أدخل بياناتك مرة واحدة لنبدأ التحدي باسمك وبتوقيت بلدك.":"يمكنك تغيير بياناتك أو دولتك في أي وقت.";
   $("onbCancel").className=mode==="first"?"hidden":"px-4 py-3 rounded-2xl bg-white text-slate-700 border border-slate-200 font-bold text-sm";
-  $("fErr").classList.add("hidden");
+  $("fErr").classList.add("hidden");$("onbRestore").classList.toggle("hidden",mode!=="first");
   updateStore();updatePrev();openM("onb");
   setTimeout(function(){try{$("fFirst").focus()}catch(e){}},50)}
 function fail(m){var e=$("fErr");e.textContent=m;e.classList.remove("hidden")}
@@ -536,13 +537,20 @@ $("onbForm").addEventListener("submit",function(e){
   if(gd!=="m"&&gd!=="f"){fail("اختر: أخ أو أخت.");$("fGender").focus();return}
   if(!byId[c]){fail("اختر دولتك.");return}
   var ct=$("fCity").value,changed=!st.profile||st.profile.country!==c||st.profile.city!==ct;
+  var go=function(){
   st.profile={first:f,last:l,email:m,country:c,city:ct,gender:gd};
   setCountry(c,ct);
   if(onbMode==="first"&&!st.days.some(Boolean))st.start="";
   closeM("onb");render();dateText();clockTick();
   if(onbMode==="first")flash("أهلًا بك يا "+f+"، بارك الله في يومك ✅");
-  else flash(changed?"تم تحديث بياناتك ودولتك ✅":"تم حفظ بياناتك ✅")});
+  else flash(changed?"تم تحديث بياناتك ودولتك ✅":"تم حفظ بياناتك ✅")};
+  if(onbMode==="first"&&!st.profile){var sb=$("onbRestore");tryRestore(m).then(function(ok){if(ok)restored();else go()})}else go()});
 $("onbCancel").onclick=function(){closeM("onb")};
+$("onbRestore").onclick=function(){
+  var m=$("fEmail").value.trim(),bt=$("onbRestore"),lab="لدي حساب من قبل: استرجاع حسابي بالبريد";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){fail("اكتب بريدك الإلكتروني أولًا ثم اضغط «استرجاع حسابي».");$("fEmail").focus();return}
+  $("fErr").classList.add("hidden");bt.textContent="جارٍ البحث...";
+  tryRestore(m).then(function(ok){bt.textContent=lab;if(ok)restored();else fail("لم نجد حسابًا محفوظًا بهذا البريد. إن كان تسجيلك قبل هذا التحديث فلا يمكن استرجاع أيامك السابقة، فسجّل من جديد وسيُحفظ تقدّمك من الآن فصاعدًا.")})};
 $("editProfile").onclick=function(){openOnb("edit")};
 
 /* ---------- العرض ---------- */
@@ -734,8 +742,21 @@ function cloudSync(){
     var c=ctx(),my=st.days.filter(Boolean).length,last=(c.idx>=0&&c.idx<N&&st.days[c.idx]===true)?c.key:"",pj=my+"|"+last;
     if(pj===lastProg)return;
     return rpc("save_progress",{p_secret:cl.secret,p_count:my,p_last:last}).then(function(){lastProg=pj})
-  }).then(function(){return rpc("get_members",{})}).then(function(r){
+  }).then(function(){return stateSync()}).then(function(){return rpc("get_members",{})}).then(function(r){
     if(!r)return;var j=JSON.stringify(r);if(j===cj)return;cj=j;cloud=r;render()}).catch(function(){})}
+var lastSt="";
+function stateSync(){
+  if(!st.profile||!cl.pid)return;
+  var b=JSON.parse(JSON.stringify(body()));if(b.profile)b.profile.email="";b.updated=0;
+  var j=JSON.stringify(b);if(j===lastSt)return;
+  return rpc("save_state",{p_secret:cl.secret,p_state:b}).then(function(){lastSt=j})}
+function tryRestore(m){
+  return rpc("restore_by_email",{p_email:m}).then(function(r){
+    if(!r||!r.secret||!r.state||!r.state.profile||!r.state.days)return false;
+    var s2=r.state;s2.profile.email=m;
+    cl={secret:r.secret,pid:"",sent:""};cloudKeep();
+    adopt(s2);lastJson="";save();lastSt="";lastProg="";return true}).catch(function(){return false})}
+function restored(){closeM("onb");render();dateText();clockTick();flash("تم استرجاع حسابك وتقدّمك ✅");cloudSoon()}
 function cloudSoon(){clearTimeout(cT);cT=setTimeout(cloudSync,1500)}
 setInterval(cloudSync,30000);
 
