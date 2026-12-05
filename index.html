@@ -89,6 +89,7 @@ body{background:#FDFBF7;color:#1E2952;font-family:'Cairo',Tahoma,sans-serif;over
         <p id="stSub" class="text-xs mt-1 opacity-90 leading-relaxed"></p>
       </div>
       <button id="pushBtn" type="button" class="mt-3 w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-dawn-deep font-bold text-sm py-2.5 transition">🔔 فعّل إشعارات الفجر (الأفضل)</button>
+      <button id="pushOff" type="button" class="hidden mt-1.5 text-[11px] underline text-indigo-200/80">إيقاف الإشعارات على هذا الجهاز</button>
       <p id="pushMsg" class="text-[11px] text-indigo-200/90 mt-1.5 leading-relaxed">تصلك إشعارات على جهازك مباشرة: قبل الأذان بنحو 15 دقيقة، وتذكير بتسجيل صلاتك قبل الشروق إن لم تسجّلها.</p>
       <button id="alarmBtn" type="button" class="mt-3 w-full rounded-xl border border-amber-300/40 bg-amber-400/10 hover:bg-amber-400/20 text-amber-50 font-semibold text-xs py-2 transition">📅 بديل: تنبيهات في تطبيق التقويم</button>
       <p id="alarmMsg" class="text-[11px] text-indigo-200/80 mt-1.5 leading-relaxed">اضغط الزر ليصلك تنبيهان كل يوم طوال ثلاثين يومًا: الأول قبل أذان الفجر بخمس عشرة دقيقة، والثاني بعد الأذان بثلاثين دقيقة لتذكيرك بتسجيل صلاتك في الموقع.</p>
@@ -765,11 +766,11 @@ if($("copyLinkBtn"))$("copyLinkBtn").addEventListener("click",function(){
 var FN=SB_URL+"/functions/v1/fajr-push";
 function u8(x){var p="=".repeat((4-x.length%4)%4),b=(x+p).replace(/-/g,"+").replace(/_/g,"/"),r=atob(b),o=new Uint8Array(r.length),i;for(i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
 function pm(t){$("pushMsg").textContent=t}
-function pushSet(on){$("pushBtn").textContent=on?"✅ إشعارات الفجر مفعّلة (اضغط لإيقافها)":"🔔 فعّل إشعارات الفجر (الأفضل)";$("pushBtn").dataset.on=on?"1":""}
+function pushSet(on){$("pushBtn").textContent=on?"✅ الإشعارات مفعّلة (اضغط لتجربة إشعار)":"🔔 فعّل إشعارات الفجر (الأفضل)";$("pushBtn").dataset.on=on?"1":"";$("pushOff").classList.toggle("hidden",!on)}
 function curSub(){return("serviceWorker"in navigator&&"PushManager"in window)?navigator.serviceWorker.getRegistration().then(function(r){return r?r.pushManager.getSubscription():null}).catch(function(){return null}):Promise.resolve(null)}
 if(window.Notification)curSub().then(function(x){if(x&&Notification.permission==="granted")pushSet(true)});
 $("pushBtn").addEventListener("click",function(){
-  if($("pushBtn").dataset.on==="1"){return curSub().then(function(x){if(!x)return pushSet(false);return rpc("delete_push",{p_secret:cl.secret,p_endpoint:x.endpoint}).catch(function(){}).then(function(){return x.unsubscribe()}).then(function(){pushSet(false);pm("تم إيقاف الإشعارات على هذا الجهاز.")})})}
+  if($("pushBtn").dataset.on==="1"){return navigator.serviceWorker.ready.then(function(reg){return reg.showNotification("تجربة الإشعارات ✅",{body:"إن رأيت هذه الرسالة فجهازك جاهز لاستقبال تنبيهات الفجر.",icon:"icon-192.png",tag:"fajr-test",lang:"ar",dir:"rtl"})}).then(function(){pm("أُرسل إشعار تجريبي الآن. إن لم يظهر: افتح إعدادات الإشعارات في جهازك وتأكد أن المتصفح مسموح له، وأن وضع «عدم الإزعاج» مغلق.")}).catch(function(){pm("تعذّر عرض الإشعار. تأكد من إذن الإشعارات للموقع في إعدادات المتصفح.")})}
   var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
       app=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
   if(inApp){pm("افتح الصفحة في Chrome أو Safari أولًا (انظر التنبيه أعلاه).");return}
@@ -788,6 +789,7 @@ $("pushBtn").addEventListener("click",function(){
       fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({welcome:{secret:cl.secret,endpoint:j.endpoint}})}).catch(function(){});
       pushSet(true);pm("تم التفعيل. ستصلك الآن رسالة تأكيد، ثم تنبيه قبل الأذان بنحو 15 دقيقة وتذكير بالتسجيل قبل الشروق.")})}).catch(function(e){
     pm(e==="denied"?"تم رفض إذن الإشعارات. فعّله من إعدادات المتصفح للموقع ثم أعد المحاولة.":"تعذّر التفعيل، أعد المحاولة بعد قليل أو استخدم بديل التقويم.")})});
+$("pushOff").addEventListener("click",function(){return curSub().then(function(x){if(!x)return pushSet(false);return rpc("delete_push",{p_secret:cl.secret,p_endpoint:x.endpoint}).catch(function(){}).then(function(){return x.unsubscribe()}).then(function(){pushSet(false);pm("تم إيقاف الإشعارات على هذا الجهاز. يمكنك تفعيلها متى شئت.")})})});
 var weekSig="";
 function renderWeek(){
   var c=cur,now=Date.now(),k=keyOf(now,c),sig=c.id+"|"+c.city+"|"+k,h="",i,kk,f,d;
