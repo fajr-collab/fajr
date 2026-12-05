@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1E2952"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>تحدي صلاة الفجر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,7 +88,9 @@ body{background:#FDFBF7;color:#1E2952;font-family:'Cairo',Tahoma,sans-serif;over
         </div>
         <p id="stSub" class="text-xs mt-1 opacity-90 leading-relaxed"></p>
       </div>
-      <button id="alarmBtn" type="button" class="mt-3 w-full rounded-xl border border-amber-300/40 bg-amber-400/20 hover:bg-amber-400/30 text-amber-50 font-bold text-sm py-2.5 transition">🔔 ذكّرني بالفجر وبتسجيل صلاتي</button>
+      <button id="pushBtn" type="button" class="mt-3 w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-dawn-deep font-bold text-sm py-2.5 transition">🔔 فعّل إشعارات الفجر (الأفضل)</button>
+      <p id="pushMsg" class="text-[11px] text-indigo-200/90 mt-1.5 leading-relaxed">تصلك إشعارات على جهازك مباشرة: قبل الأذان بنحو 15 دقيقة، وتذكير بتسجيل صلاتك قبل الشروق إن لم تسجّلها.</p>
+      <button id="alarmBtn" type="button" class="mt-3 w-full rounded-xl border border-amber-300/40 bg-amber-400/10 hover:bg-amber-400/20 text-amber-50 font-semibold text-xs py-2 transition">📅 بديل: تنبيهات في تطبيق التقويم</button>
       <p id="alarmMsg" class="text-[11px] text-indigo-200/80 mt-1.5 leading-relaxed">اضغط الزر ليصلك تنبيهان كل يوم طوال ثلاثين يومًا: الأول قبل أذان الفجر بخمس عشرة دقيقة، والثاني بعد الأذان بثلاثين دقيقة لتذكيرك بتسجيل صلاتك في الموقع.</p>
       <div id="inAppWarn" class="hidden mt-2 rounded-xl border border-amber-300/50 bg-amber-400/15 p-3 text-xs leading-relaxed text-amber-50">
         <p>⚠️ أنت تفتح الصفحة من داخل تطبيق (فيسبوك أو إنستغرام)، وهذا يمنع تنزيل الملف. افتحها في Chrome أو Safari: من النقاط الثلاث اختر «فتح في المتصفح»، أو انسخ الرابط وافتحه هناك.</p>
@@ -760,6 +762,32 @@ if($("copyLinkBtn"))$("copyLinkBtn").addEventListener("click",function(){
   var done=function(){$("copyLinkBtn").textContent="✅ تم النسخ، الصقه في Chrome أو Safari"};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(LINK).then(done,function(){fallbackCopy()})}else fallbackCopy();
   function fallbackCopy(){var t=document.createElement("textarea");t.value=LINK;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){$("copyLinkBtn").textContent=LINK}t.remove()}});
+var FN=SB_URL+"/functions/v1/fajr-push";
+function u8(x){var p="=".repeat((4-x.length%4)%4),b=(x+p).replace(/-/g,"+").replace(/_/g,"/"),r=atob(b),o=new Uint8Array(r.length),i;for(i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+function pm(t){$("pushMsg").textContent=t}
+function pushSet(on){$("pushBtn").textContent=on?"✅ إشعارات الفجر مفعّلة (اضغط لإيقافها)":"🔔 فعّل إشعارات الفجر (الأفضل)";$("pushBtn").dataset.on=on?"1":""}
+function curSub(){return("serviceWorker"in navigator&&"PushManager"in window)?navigator.serviceWorker.getRegistration().then(function(r){return r?r.pushManager.getSubscription():null}).catch(function(){return null}):Promise.resolve(null)}
+if(window.Notification)curSub().then(function(x){if(x&&Notification.permission==="granted")pushSet(true)});
+$("pushBtn").addEventListener("click",function(){
+  if($("pushBtn").dataset.on==="1"){return curSub().then(function(x){if(!x)return pushSet(false);return rpc("delete_push",{p_secret:cl.secret,p_endpoint:x.endpoint}).catch(function(){}).then(function(){return x.unsubscribe()}).then(function(){pushSet(false);pm("تم إيقاف الإشعارات على هذا الجهاز.")})})}
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
+      app=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+  if(inApp){pm("افتح الصفحة في Chrome أو Safari أولًا (انظر التنبيه أعلاه).");return}
+  if(ios&&!app){pm("على iPhone: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، ثم افتح الموقع من الأيقونة الجديدة وفعّل الإشعارات من هناك.");return}
+  if(!("serviceWorker"in navigator)||!("PushManager"in window)||!window.Notification){pm("هذا المتصفح لا يدعم الإشعارات. استخدم Chrome أو Safari، أو استعمل بديل التقويم أدناه.");return}
+  if(!st.profile){pm("أكمل بياناتك أولًا ثم أعد المحاولة.");return}
+  pm("جارٍ التفعيل...");
+  Notification.requestPermission().then(function(p){
+    if(p!=="granted")throw "denied";
+    return navigator.serviceWorker.register("sw.js").then(function(){return navigator.serviceWorker.ready})}).then(function(reg){
+    return fetch(FN).then(function(r){return r.json()}).then(function(k){
+      return reg.pushManager.getSubscription().then(function(x){return x||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k.publicKey)})})})}).then(function(sub){
+    var j=sub.toJSON();
+    return cloudJoin().then(function(){if(!cl.pid)throw "join";return rpc("save_push",{p_secret:cl.secret,p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth})}).then(function(ok){
+      if(!ok)throw "save";
+      fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({welcome:{secret:cl.secret,endpoint:j.endpoint}})}).catch(function(){});
+      pushSet(true);pm("تم التفعيل. ستصلك الآن رسالة تأكيد، ثم تنبيه قبل الأذان بنحو 15 دقيقة وتذكير بالتسجيل قبل الشروق.")})}).catch(function(e){
+    pm(e==="denied"?"تم رفض إذن الإشعارات. فعّله من إعدادات المتصفح للموقع ثم أعد المحاولة.":"تعذّر التفعيل، أعد المحاولة بعد قليل أو استخدم بديل التقويم.")})});
 var weekSig="";
 function renderWeek(){
   var c=cur,now=Date.now(),k=keyOf(now,c),sig=c.id+"|"+c.city+"|"+k,h="",i,kk,f,d;

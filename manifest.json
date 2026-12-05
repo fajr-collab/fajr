@@ -1,0 +1,30 @@
+{
+  "name": "تحدي صلاة الفجر",
+  "short_name": "تحدي الفجر",
+  "description": "ثلاثون يومًا من المواظبة على صلاة الفجر مع المجموعة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121936",
+  "theme_color": "#1E2952",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
