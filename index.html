@@ -88,6 +88,12 @@ body{background:#FDFBF7;color:#1E2952;font-family:'Cairo',Tahoma,sans-serif;over
         </div>
         <p id="stSub" class="text-xs mt-1 opacity-90 leading-relaxed"></p>
       </div>
+      <button id="alarmBtn" type="button" class="mt-3 w-full rounded-xl border border-amber-300/40 bg-amber-400/20 hover:bg-amber-400/30 text-amber-50 font-bold text-sm py-2.5 transition">🔔 ذكّرني بالفجر وبتسجيل صلاتي</button>
+      <p id="alarmMsg" class="text-[11px] text-indigo-200/80 mt-1.5 leading-relaxed">اضغط الزر ليصلك تنبيهان كل يوم طوال ثلاثين يومًا: الأول قبل أذان الفجر بخمس عشرة دقيقة، والثاني بعد الأذان بثلاثين دقيقة لتذكيرك بتسجيل صلاتك في الموقع.</p>
+      <div class="mt-3 rounded-xl border border-white/15 bg-white/5 p-3">
+        <p id="weekTitle" class="text-[11px] text-indigo-200 font-semibold mb-1.5">مواقيت الفجر للأيام السبعة القادمة</p>
+        <table class="w-full text-xs text-center"><thead><tr class="text-indigo-200/80"><th class="py-1 font-semibold text-right">اليوم</th><th class="py-1 font-semibold">أذان الفجر</th><th class="py-1 font-semibold">وقت التنبيه</th></tr></thead><tbody id="weekRows"></tbody></table>
+      </div>
     </div>
   </div>
 
@@ -231,7 +237,7 @@ body{background:#FDFBF7;color:#1E2952;font-family:'Cairo',Tahoma,sans-serif;over
       <p class="text-amber-300 text-2xl">✦</p>
       <h2 id="rwTitle" class="font-display text-3xl font-bold text-amber-100"></h2>
       <p id="rwSub" class="text-sm leading-relaxed text-indigo-100/90"></p>
-      <p class="text-sm leading-relaxed text-indigo-100/90">جائزتك سورة <strong class="text-amber-200">يس</strong>. اقرأها بعد صلاة الفجر لبركة اليوم.</p>
+      <p class="text-sm leading-relaxed text-indigo-100/90">جائزتك سورة <strong class="text-amber-200">يس</strong>. اقرأها بعد صلاة الفجر.</p>
       <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-2">
         <button id="rwRead" type="button" class="px-6 py-3 rounded-2xl bg-gradient-to-l from-amber-400 to-yellow-500 text-dawn-deep font-bold text-sm shadow-lg">اقرأ سورة يس الآن</button>
         <button id="rwLater" type="button" class="px-6 py-3 rounded-2xl bg-white/10 border border-white/20 text-amber-100 font-bold text-sm">لاحقًا</button>
@@ -245,7 +251,7 @@ body{background:#FDFBF7;color:#1E2952;font-family:'Cairo',Tahoma,sans-serif;over
   <div class="sticky top-0 z-10 bg-dawn-deep text-amber-50 flex items-center justify-between gap-3 px-4 sm:px-8 py-3" style="padding-top:calc(env(safe-area-inset-top,0px) + 12px)">
     <div class="min-w-0">
       <h2 id="yasTitle" class="font-display text-2xl font-bold leading-tight">سورة يس</h2>
-      <p class="text-[11px] sm:text-xs text-indigo-200 truncate">اقرأها بعد صلاة الفجر لبركة اليوم</p>
+      <p class="text-[11px] sm:text-xs text-indigo-200 truncate">اقرأها بعد صلاة الفجر</p>
     </div>
     <button id="yasClose" type="button" class="shrink-0 px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-amber-100 text-sm font-bold">إغلاق</button>
   </div>
@@ -549,7 +555,7 @@ function updateStatus(c){
   $("chipSr").className=c.ph==="open"?on:off;
   $("chipFajr").className=(c.ph==="open"&&c.now>=c.T.fajr)?on:off}
 
-function renderGreeting(){
+function renderGreeting(){renderWeek();
   var g=$("greetRow");
   if(!st.profile){g.className="relative z-10 hidden flex-wrap items-center gap-x-3 gap-y-1.5 mb-5 text-sm";return}
   g.className="relative z-10 flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-5 text-sm";
@@ -566,7 +572,7 @@ function renderReward(my){
   var e=$("rewardCard"),pc=Math.round(my*100/N),h="";
   h+='<div class="flex items-start justify-between gap-3"><div><p class="text-xs font-bold text-amber-700">جائزة الختمة</p><h3 class="font-display text-2xl font-bold text-dawn-indigo mt-0.5">سورة يس</h3></div>';
   h+='<div class="text-center shrink-0"><p class="text-2xl font-extrabold text-amber-600 tnum">'+st.khatm+'</p><p class="text-[11px] text-slate-500">ختمات</p></div></div>';
-  h+='<p class="text-sm text-slate-600 mt-2 leading-relaxed">عند إتمام الثلاثين يومًا تنال سورة يس لتقرأها بعد صلاة الفجر لبركة اليوم.</p>';
+  h+='<p class="text-sm text-slate-600 mt-2 leading-relaxed">عند إتمام الثلاثين يومًا تنال سورة يس لتقرأها بعد صلاة الفجر.</p>';
   h+='<div class="mt-3 h-2 rounded-full bg-white border border-amber-200 overflow-hidden"><div class="h-full bg-gradient-to-l from-amber-300 to-amber-500" style="width:'+pc+'%"></div></div>';
   h+='<p class="text-[11px] text-slate-500 mt-1.5 tnum">'+my+' من '+N+' يومًا</p>';
   if(st.khatm>0)h+='<button id="readYas" type="button" class="mt-3 px-5 py-2.5 rounded-2xl bg-dawn-indigo text-amber-100 font-bold text-sm">اقرأ سورة يس</button>';
@@ -732,6 +738,30 @@ if(!st.profile)openOnb("first");
 setInterval(clockTick,1000);
 setInterval(dateText,60000);
 initRemote();
+/*ALARM-START*/
+var LINK="https://fajr-collab.github.io/fajr/";
+function fajrIcs(){
+  var c=cur,now=Date.now(),k=keyOf(now,c),ev=[],n=0,i,f,z=function(ms){return new Date(ms).toISOString().replace(/[-:]/g,"").slice(0,15)+"Z"};
+  for(i=0;i<40&&n<30;i++){
+    f=Math.round(timesFor(keyAdd(k,i),c).fajr/60000)*60000;
+    if(f-15*6e4>now){n++;ev.push("BEGIN:VEVENT","UID:fajr-"+z(f)+"-"+c.id+"@fajr-collab","DTSTAMP:"+z(now),"DTSTART:"+z(f),"DTEND:"+z(f+10*6e4),"SUMMARY:\u0623\u0630\u0627\u0646 \u0627\u0644\u0641\u062c\u0631 - "+c.city,"BEGIN:VALARM","TRIGGER:-PT15M","ACTION:DISPLAY","DESCRIPTION:\u0628\u0627\u0642\u064a 15 \u062f\u0642\u064a\u0642\u0629 \u0639\u0644\u0649 \u0623\u0630\u0627\u0646 \u0627\u0644\u0641\u062c\u0631","END:VALARM","END:VEVENT","BEGIN:VEVENT","UID:fajr-reg-"+z(f)+"-"+c.id+"@fajr-collab","DTSTAMP:"+z(now),"DTSTART:"+z(f+30*6e4),"DTEND:"+z(f+40*6e4),"SUMMARY:\u0633\u062c\u0651\u0644 \u0641\u062c\u0631\u0643 \u0641\u064a \u0627\u0644\u062a\u062d\u062f\u064a","DESCRIPTION:\u0627\u0641\u062a\u062d \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0636\u0639 \u0639\u0644\u0627\u0645\u0629 \u0635\u0644\u0627\u062a\u0643 \u0642\u0628\u0644 \u0627\u0644\u0634\u0631\u0648\u0642: "+LINK,"URL:"+LINK,"BEGIN:VALARM","TRIGGER:PT0S","ACTION:DISPLAY","DESCRIPTION:\u0633\u062c\u0651\u0644 \u0641\u062c\u0631\u0643 \u0641\u064a \u0627\u0644\u062a\u062d\u062f\u064a","END:VALARM","END:VEVENT")}}
+  return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//fajr-collab//AR","CALSCALE:GREGORIAN"].concat(ev,["END:VCALENDAR"]).join("\r\n")}
+if($("alarmBtn"))$("alarmBtn").addEventListener("click",function(){
+  var a=document.createElement("a"),u=URL.createObjectURL(new Blob([fajrIcs()],{type:"text/calendar;charset=utf-8"}));
+  a.href=u;a.download="fajr-reminder.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  $("alarmMsg").textContent="تم تنزيل ملف التنبيهات لمدينة "+cur.city+" (ثلاثون يومًا). افتح الملف وأضِف الأحداث إلى تطبيق التقويم، وتأكّد من تفعيل إشعاراته. أعد التنزيل بعد انقضاء المدة أو عند تغيير المدينة."});
+var weekSig="";
+function renderWeek(){
+  var c=cur,now=Date.now(),k=keyOf(now,c),sig=c.id+"|"+c.city+"|"+k,h="",i,kk,f,d;
+  if(sig===weekSig||!$("weekRows"))return;weekSig=sig;
+  var df=new Intl.DateTimeFormat("ar-u-nu-latn",{weekday:"long",day:"numeric",month:"numeric",timeZone:"UTC"});
+  for(i=0;i<7;i++){
+    kk=keyAdd(k,i);f=Math.round(timesFor(kk,c).fajr/60000)*60000;
+    d=df.format(new Date(keyMs(kk)+12*H));
+    h+='<tr class="border-t border-white/10'+(i===0?' text-amber-200 font-bold':'')+'"><td class="py-1.5 text-right">'+d+(i===0?' (اليوم)':'')+'</td><td dir="ltr" class="tnum py-1.5">'+fmtT(f,c)+'</td><td dir="ltr" class="tnum py-1.5">'+fmtT(f-15*6e4,c)+'</td></tr>'}
+  $("weekRows").innerHTML=h;
+  $("weekTitle").textContent="مواقيت الفجر للأيام السبعة القادمة · "+c.city}
+/*ALARM-END*/
 })();
 </script>
 
